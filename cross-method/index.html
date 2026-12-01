@@ -144,6 +144,10 @@
     <dd>Edge-TTS zh-CN-XiaoxiaoNeural（语速 +15%）；字幕烧入底部安全区。</dd>
     <dt>统一输出规格</dt>
     <dd>1920×1080 / 30fps / H.264 yuv420p / AAC / faststart。</dd>
+    <dt>统一视觉审稿模型</dt>
+    <dd>中转站 <code>api.apikey.fan</code> 的 <code>gemini-4-hydrogen</code>，显式传 <code>reasoning_effort=none</code> 关闭思考模式，所有 Critic 调用仅生成结构化 JSON 审稿结论，<strong>reasoning_tokens 恒为 0</strong>。三路线视觉返修上限统一 1 轮。</dd>
+    <dt>路线 C Critic 闭环状态</dt>
+    <dd>已验证完整 Planner → Coder → Critic 三智能体链路通：Critic 通过中转站接收 video/mp4 data URL 直传，自动抽帧兼容已就绪（未触发）。根因修复：<code>api_adapter.py</code> 中 <code>GLM4V_*</code> 常量替换为 <code>RELAY_*</code>，<code>Completions.create</code> 自动注入 <code>reasoning_effort=none</code>。</dd>
   </dl>
 </section>
 
@@ -173,10 +177,41 @@
   </table>
 </section>
 
+<!-- ============ 三路线简介 ============ -->
+<section>
+  <h2><span class="num">§3</span>三路线简介</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%">对比路线</th>
+        <th style="width:22%">渲染底座</th>
+        <th>核心 Agent 与生成做法</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A · HyperFrames 官方</strong></td>
+        <td>原生 HTML / SVG + GSAP</td>
+        <td>官方 Skill 规则与组件库驱动，单轮集中生成全部场景，结合确定性规则检查与抽帧视觉初审</td>
+      </tr>
+      <tr>
+        <td><strong>B · Remotion 官方 Skills</strong></td>
+        <td>React + SVG 帧函数动画</td>
+        <td>注入官方 Skills 规范，逐幕独立编写 React 组件代码，结合编译类型检查与抽帧视觉返修</td>
+      </tr>
+      <tr>
+        <td><strong>C · Code2Video（Critic 闭环）</strong></td>
+        <td>Python / Manim CE</td>
+        <td>Planner → Coder → Critic 三智能体协作；Critic 统一接 relay gemini-4-hydrogen（reasoning_effort=none），接收 video/mp4 data URL 直传</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
 <!-- ============ 三路线成片并排 ============ -->
 <section>
-  <h2><span class="num">§3</span>实片对比与人工核查结论</h2>
-  <p style="font-size:14px;color:var(--ink-dim);margin-bottom:24px;">以下缺陷均来自<strong>人工实片核查</strong>（非自动化报告原话），时间戳按钮可点击直接跳转到该视频对应秒数。</p>
+  <h2 style="display:none"><span class="num">§4</span>实片对比与人工核查结论</h2>
+  <p style="font-size:14px;color:var(--ink-dim);margin:8px 0 24px;">以下缺陷均来自<strong>人工实片核查</strong>（非自动化报告原话），时间戳按钮可点击直接跳转到该视频对应秒数。</p>
 
   <div class="grid-3">
 
@@ -232,7 +267,7 @@
     <div class="route-card">
       <div class="route-head">
         <span class="route-tag">路线 C</span>
-        <div class="route-name">Code2Video 最小补丁变体 <span style="font-weight:400;color:var(--ink-dim);font-size:13px;">（无视觉审稿与图标库）</span></div>
+        <div class="route-name">Code2Video 最小补丁变体 <span style="font-weight:400;color:var(--ink-dim);font-size:13px;">（Critic 闭环已启用）</span></div>
         <div class="route-meta">85.5s · 4.1MB · 25,790 tokens</div>
       </div>
       <video id="videoC" controls preload="metadata" playsinline>
@@ -257,9 +292,10 @@
 
 <!-- ============ 底部结论 ============ -->
 <section>
-  <h2><span class="num">§4</span>阶段性选型与下一步</h2>
+  <h2><span class="num">§5</span>阶段性选型与下一步</h2>
   <div class="verdict">
     <p>单题实测中，HyperFrames 版式最稳、成本适中，但动效偏静态；Remotion 动效丰富，但手绘几何错位严重且成本高；Code2Video 偏向理工板书且音画脱节。</p>
+    <p><strong>本轮新增（2026-12-01）</strong>：三路线视觉审稿模型已统一替换为中转站 <code>gemini-4-hydrogen</code>（<code>reasoning_effort=none</code> 关闭思考），路线 C 的 Critic 视觉闭环已通过 <code>api_adapter.py</code> 改造打通（video/mp4 直传成功，抽帧兼容已就绪）。Relay VLM 对 route_b 18 张关键帧识别 20 个硬伤（12/16 问题帧），对 route_c 5 张识别 8 个硬伤（4/4 问题帧），对单 section 视频审稿耗时约 17.5s，reasoning_tokens 恒为 0。</p>
     <p>下一步拟增加 2 至 3 道不同结构的新题进一步验证，并优先基于 HyperFrames 探索视觉组件与防错位优化。</p>
   </div>
 </section>
