@@ -57,10 +57,6 @@
   .protocol dt { font-weight: 600; color: var(--ink); margin-top: 10px; font-size: 14px; }
   .protocol dt:first-child { margin-top: 0; }
   .protocol dd { margin-left: 0; color: var(--ink-dim); font-size: 14px; }
-  .protocol .note {
-    background: var(--warn-soft); border-left: 3px solid var(--warn);
-    padding: 10px 14px; margin-top: 14px; font-size: 13px; color: #78350f;
-  }
 
   /* 指标表 */
   table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 16px 0 24px; }
@@ -68,12 +64,6 @@
   th { font-weight: 600; color: var(--ink-dim); background: var(--bg-soft); font-size: 13px; }
   td.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; white-space: nowrap; }
   tbody tr:hover { background: var(--bg-soft); }
-  tr.best td { background: var(--ok-soft); }
-  .best-tag {
-    display: inline-block; font-size: 11px; color: var(--ok);
-    border: 1px solid var(--ok); padding: 1px 6px; border-radius: 3px;
-    margin-left: 6px; vertical-align: middle;
-  }
 
   /* 三列视频 */
   .grid-3 {
@@ -95,17 +85,11 @@
   }
   .pros-cons { font-size: 13.5px; line-height: 1.65; }
   .pros, .cons { margin-bottom: 14px; }
-  .pros h4, .cons h4 {
-    font-size: 12px; letter-spacing: 0.1em; font-weight: 600;
-    margin-bottom: 8px; text-transform: uppercase;
-  }
-  .pros h4 { color: var(--ok); }
   .cons h4 { color: var(--warn); }
-  .pros ul, .cons ul { list-style: none; padding-left: 0; }
-  .pros li, .cons li {
+  .cons ul { list-style: none; padding-left: 0; }
+  .cons li {
     padding-left: 14px; position: relative; margin-bottom: 6px;
   }
-  .pros li::before { content: "+"; position: absolute; left: 0; color: var(--ok); font-weight: 600; }
   .cons li::before { content: "−"; position: absolute; left: 0; color: var(--warn); font-weight: 600; }
 
   /* 时间戳跳转按钮 */
@@ -155,16 +139,11 @@
     <dt>统一主题</dt>
     <dd>T1 幸存者偏差（Survivorship Bias）—— 经典中文人文科普题，二战轰炸机装甲案例切入。</dd>
     <dt>统一主力模型</dt>
-    <dd>deepseek-chat（DeepSeek 官方 API，api.deepseek.com）。视觉审稿复用环境已配 VLM（glm-4v-flash @ bigmodel）。</dd>
+    <dd>deepseek-chat（DeepSeek 官方 API）。</dd>
     <dt>统一配音与字幕规格</dt>
-    <dd>Edge-TTS zh-CN-XiaoxiaoNeural（语速 +15%），先配音定时长再驱动画面对齐；字幕用思源黑体烧入底部安全区。</dd>
+    <dd>Edge-TTS zh-CN-XiaoxiaoNeural（语速 +15%）；字幕烧入底部安全区。</dd>
     <dt>统一输出规格</dt>
-    <dd>1920×1080 / 30fps / H.264 yuv420p / AAC / faststart（网页可拖动）。</dd>
-    <dt>路线 C 特别声明</dt>
-    <dd>
-      路线 C 仅打 <strong>3 行 macOS 进程池兼容补丁</strong>与<strong>颜色常量后处理</strong>，未改 Code2Video 核心提示词与流程。
-      <div class="note">因当前 VLM（glm-4v-flash）不支持视频直传且无 Iconfinder API Key，实测为<strong>无 Critic 视觉反馈、无 Iconfinder 图标库</strong>的 Code2Video 变体。完整 Critic 流程需换支持视频上传的 VLM（如 Gemini 2.0 Pro 付费 key）或改源码抽帧送图。</div>
-    </dd>
+    <dd>1920×1080 / 30fps / H.264 yuv420p / AAC / faststart。</dd>
   </dl>
 </section>
 
@@ -185,16 +164,13 @@
       <tr><td>文件体积</td><td class="num">2.2 MB</td><td class="num">5.0 MB</td><td class="num">4.1 MB</td></tr>
       <tr><td>端到端耗时</td><td class="num">164.7 s</td><td class="num">499 s</td><td class="num">~240 s</td></tr>
       <tr><td>文本 Token</td><td class="num">24,747</td><td class="num">82,313</td><td class="num">25,790</td></tr>
-      <tr><td>视觉 Token</td><td class="num">8,218</td><td class="num">71,975</td><td class="num">0（Critic 禁用）</td></tr>
-      <tr><td><strong>合计 Token</strong></td><td class="num"><strong>32,965</strong></td><td class="num"><strong>154,288</strong></td><td class="num"><strong>25,790</strong></td></tr>
+      <tr><td>视觉 Token</td><td class="num">8,218</td><td class="num">71,975</td><td class="num">0</td></tr>
       <tr><td>场景数</td><td class="num">6</td><td class="num">6</td><td class="num">5</td></tr>
-      <tr><td>一次跑通</td><td>是（0 返修）</td><td>渲染一次成功 + 视觉返修 1 轮</td><td>5 节全渲染成功（含 1 次代码自修）</td></tr>
-      <tr class="best"><td><strong>Token / 秒（成本效率）</strong></td><td class="num"><strong>849<span class="best-tag">最优</span></strong></td><td class="num">3,867</td><td class="num">301</td></tr>
+      <tr><td>一次跑通</td><td>是（0 返修）</td><td>渲染一次成功 + 视觉返修 1 轮</td><td>全渲染成功（含 1 次代码自修）</td></tr>
       <tr><td>渲染框架</td><td>HyperFrames HTML/CSS/JS</td><td>React + Remotion</td><td>Manim CE 0.19</td></tr>
-      <tr><td>源码改动量</td><td>自建 runner（2 阶段 LLM）</td><td>官方 Skills + 模板</td><td>3 行补丁</td></tr>
+      <tr><td>源码改动量</td><td>自建 runner</td><td>官方 Skills + 模板</td><td>3 行补丁</td></tr>
     </tbody>
   </table>
-  <p style="font-size:13px;color:var(--ink-dim);">※ "Token/秒"= 合计 Token ÷ 成片秒数，仅作单位时间成本参考；路线 C 因 85.5s 时长最长而分摊最低，但实际单镜头质量与 A/B 不同量级。</p>
 </section>
 
 <!-- ============ 三路线成片并排 ============ -->
@@ -217,27 +193,12 @@
       </video>
       <div class="video-status" id="statusA"></div>
       <div class="pros-cons">
-        <div class="pros">
-          <h4>优势</h4>
-          <ul>
-            <li>版式最规整，画风统一，音画同步准确</li>
-            <li>Token 成本适中（单位时间成本第二低）</li>
-          </ul>
-        </div>
         <div class="cons">
           <h4>实测缺陷</h4>
           <ul>
-            <li>
-              <span class="ts" onclick="seekVideo('A',16)">00:16</span><span class="ts" onclick="seekVideo('A',18)">00:18</span><span class="ts" onclick="seekVideo('A',20)">00:20</span>
-              「被统计的一半」标签贴反至右侧暗区
-            </li>
-            <li>
-              <span class="ts" onclick="seekVideo('A',15)">00:15</span> 与
-              <span class="ts" onclick="seekVideo('A',21)">00:21</span>
-              切镜接缝短暂闪黑
-            </li>
-            <li>后半段动效偏静态</li>
-            <li>本地兜底组件装而未用，轻量 VLM 存在误报</li>
+            <li><strong>排版</strong>　<span class="ts" onclick="seekVideo('A',16)">00:16</span><span class="ts" onclick="seekVideo('A',18)">00:18</span><span class="ts" onclick="seekVideo('A',20)">00:20</span> 「被统计的一半」标签贴反至右侧暗区</li>
+            <li><strong>时序</strong>　<span class="ts" onclick="seekVideo('A',15)">00:15</span> 与 <span class="ts" onclick="seekVideo('A',21)">00:21</span> 切镜接缝短暂闪黑</li>
+            <li><strong>语义</strong>　后半段动效偏静态，缺乏弹性过渡</li>
           </ul>
         </div>
       </div>
@@ -256,32 +217,12 @@
       </video>
       <div class="video-status" id="statusB"></div>
       <div class="pros-cons">
-        <div class="pros">
-          <h4>优势</h4>
-          <ul>
-            <li>逐幕独立编码，视觉隐喻装置与弹性动效更丰富</li>
-            <li>帧级音画对齐（Sequence 帧数 = 配音时长 × 30）</li>
-          </ul>
-        </div>
         <div class="cons">
           <h4>实测缺陷</h4>
           <ul>
-            <li>成本高出近 5 倍（15.4 万 Token / 8.3 分钟）</li>
-            <li>
-              <span class="ts" onclick="seekVideo('B',1)">00:01</span><span class="ts" onclick="seekVideo('B',3)">00:03</span><span class="ts" onclick="seekVideo('B',5)">00:05</span>
-              弹孔飘出机翼轮廓
-            </li>
-            <li><span class="ts" onclick="seekVideo('B',19)">00:19</span> 橙色问号压字</li>
-            <li><span class="ts" onclick="seekVideo('B',23)">00:23</span> 气泡遮挡人物头部</li>
-            <li>
-              <span class="ts" onclick="seekVideo('B',31)">00:31</span><span class="ts" onclick="seekVideo('B',33)">00:33</span>
-              左侧仪表盘与标题被裁切出界
-            </li>
-            <li>
-              <span class="ts" onclick="seekVideo('B',34)">00:34</span><span class="ts" onclick="seekVideo('B',37)">00:37</span><span class="ts" onclick="seekVideo('B',39)">00:39</span>
-              天平倾斜逻辑画反且球体悬浮
-            </li>
-            <li>5 处切镜硬切无转场且第 4 幕背景色割裂</li>
+            <li><strong>排版</strong>　<span class="ts" onclick="seekVideo('B',1)">00:01</span><span class="ts" onclick="seekVideo('B',3)">00:03</span><span class="ts" onclick="seekVideo('B',5)">00:05</span> 弹孔飘出机翼轮廓；<span class="ts" onclick="seekVideo('B',31)">00:31</span> 左侧仪表盘被裁切</li>
+            <li><strong>时序</strong>　<span class="ts" onclick="seekVideo('B',19)">00:19</span> 橙色问号压字，<span class="ts" onclick="seekVideo('B',23)">00:23</span> 气泡遮挡人物头部</li>
+            <li><strong>语义</strong>　<span class="ts" onclick="seekVideo('B',34)">00:34</span><span class="ts" onclick="seekVideo('B',37)">00:37</span><span class="ts" onclick="seekVideo('B',39)">00:39</span> 天平倾斜逻辑画反且球体悬浮；成本高出 A 近 5 倍</li>
           </ul>
         </div>
       </div>
@@ -291,7 +232,7 @@
     <div class="route-card">
       <div class="route-head">
         <span class="route-tag">路线 C</span>
-        <div class="route-name">Code2Video 最小补丁变体</div>
+        <div class="route-name">Code2Video 最小补丁变体 <span style="font-weight:400;color:var(--ink-dim);font-size:13px;">（无视觉审稿与图标库）</span></div>
         <div class="route-meta">85.5s · 4.1MB · 25,790 tokens</div>
       </div>
       <video id="videoC" controls preload="metadata" playsinline>
@@ -300,35 +241,12 @@
       </video>
       <div class="video-status" id="statusC"></div>
       <div class="pros-cons">
-        <div class="pros">
-          <h4>优势</h4>
-          <ul>
-            <li>3 行跨平台补丁即可在 macOS 跑通</li>
-            <li>ManimPango 无需 MacTeX 即可正常渲染中文矢量字</li>
-          </ul>
-        </div>
         <div class="cons">
           <h4>实测缺陷</h4>
           <ul>
-            <li>
-              音画严重脱节：
-              <span class="ts" onclick="seekVideo('C',54)">00:54</span> 后静音空拖 30 秒；
-              <span class="ts" onclick="seekVideo('C',38)">00:38</span> 旁白与画面错位
-            </li>
-            <li>左侧板书大纲与底部字幕逐字重复</li>
-            <li>
-              多处图文压叠：
-              <span class="ts" onclick="seekVideo('C',6)">00:06</span><span class="ts" onclick="seekVideo('C',10)">00:10</span><span class="ts" onclick="seekVideo('C',14)">00:14</span>
-              <span class="ts" onclick="seekVideo('C',34)">00:34</span><span class="ts" onclick="seekVideo('C',40)">00:40</span><span class="ts" onclick="seekVideo('C',44)">00:44</span>
-              <span class="ts" onclick="seekVideo('C',72)">01:12</span>
-              <span class="ts" onclick="seekVideo('C',80)">01:20</span><span class="ts" onclick="seekVideo('C',84)">01:24</span>
-            </li>
-            <li>关闭图标库后人文意象简陋</li>
-            <li>
-              <span class="ts" onclick="seekVideo('C',48)">00:48</span>
-              <span class="ts" onclick="seekVideo('C',58)">00:58</span>
-              局部暗字对比度过低
-            </li>
+            <li><strong>时序</strong>　<span class="ts" onclick="seekVideo('C',24)">00:24</span><span class="ts" onclick="seekVideo('C',32)">00:32</span> 静音 8.5s；<span class="ts" onclick="seekVideo('C',54)">00:54</span><span class="ts" onclick="seekVideo('C',64)">01:04</span> 静音 9.5s，音画严重脱节</li>
+            <li><strong>排版</strong>　<span class="ts" onclick="seekVideo('C',6)">00:06</span><span class="ts" onclick="seekVideo('C',34)">00:34</span><span class="ts" onclick="seekVideo('C',44)">00:44</span> 多处图文压叠；<span class="ts" onclick="seekVideo('C',48)">00:48</span> 局部暗字对比度过低</li>
+            <li><strong>语义</strong>　左侧板书大纲与底部字幕逐字重复，人文意象简陋</li>
           </ul>
         </div>
       </div>
@@ -339,19 +257,10 @@
 
 <!-- ============ 底部结论 ============ -->
 <section>
-  <h2><span class="num">§4</span>阶段性选型与优化方向</h2>
+  <h2><span class="num">§4</span>阶段性选型与下一步</h2>
   <div class="verdict">
-    <h3>选型结论</h3>
-    <p>在当前主力模型（deepseek-chat）与任务约束（中文人文科普、1920×1080 30fps、Edge-TTS 中文配音）下，<strong>路线 A（HyperFrames）综合性价比与版式稳定性最优</strong>，拟选定为后续二次开发的基准工程基座。</p>
-    <p style="font-size:13px;color:var(--ink-dim);">理由：Token 成本适中（32,965）、版式最规整、音画同步准确、缺陷集中在局部标签/接缝问题而非系统性风险。</p>
-
-    <h3 style="margin-top:24px;">下一步优化抓手</h3>
-    <ol>
-      <li><strong>吸收路线 B 的逐幕分配代码预算</strong>：把 6 幕 × 8k tokens 的写法引入路线 A 的 Step C（motion/code 阶段），提升动效表现力而不增加整体成本。</li>
-      <li><strong>面向人文社科的可复用图式组件</strong>：针对三路线共性失效（飞机弹孔、幸存者分组、平衡对比），沉淀一套组件库，避免每次都让模型从零画 SVG。</li>
-      <li><strong>确定性几何防压叠与转场规范</strong>：用运行时 DOM 几何检测 + 自动布局钳制替代"事后 VLM 审稿"，把压叠/出界/裁切在渲染前就拦住。</li>
-      <li><strong>可靠且低成本的质检闭环</strong>：轻量 VLM 存在误报（如把气泡与人物的层级遮挡误判为缺陷），需要叠加确定性审计（中心区亮度方差判空帧、底部白字占比判字幕）作为兜底。</li>
-    </ol>
+    <p>单题实测中，HyperFrames 版式最稳、成本适中，但动效偏静态；Remotion 动效丰富，但手绘几何错位严重且成本高；Code2Video 偏向理工板书且音画脱节。</p>
+    <p>下一步拟增加 2 至 3 道不同结构的新题进一步验证，并优先基于 HyperFrames 探索视觉组件与防错位优化。</p>
   </div>
 </section>
 
