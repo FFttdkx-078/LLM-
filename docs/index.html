@@ -173,10 +173,41 @@
   </table>
 </section>
 
+<!-- ============ 三路线简介 ============ -->
+<section>
+  <h2><span class="num">§3</span>三路线简介</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%">对比路线</th>
+        <th style="width:22%">渲染底座</th>
+        <th>核心 Agent 与生成做法</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A · HyperFrames 官方</strong></td>
+        <td>原生 HTML / SVG + GSAP</td>
+        <td>官方 Skill 规则与组件库驱动，单轮集中生成全部场景，结合确定性规则检查与抽帧视觉初审</td>
+      </tr>
+      <tr>
+        <td><strong>B · Remotion 官方 Skills</strong></td>
+        <td>React + SVG 帧函数动画</td>
+        <td>注入官方 Skills 规范，逐幕独立编写 React 组件代码，结合编译类型检查与抽帧视觉返修</td>
+      </tr>
+      <tr>
+        <td><strong>C · Code2Video（受限变体）</strong></td>
+        <td>Python / Manim</td>
+        <td>原为 Planner、Coder、Critic 三智能体协作；本轮启用 Planner + Coder 含代码自修，未启用视觉 Critic</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
 <!-- ============ 三路线成片并排 ============ -->
 <section>
-  <h2><span class="num">§3</span>实片对比与人工核查结论</h2>
-  <p style="font-size:14px;color:var(--ink-dim);margin-bottom:24px;">以下缺陷均来自<strong>人工实片核查</strong>（非自动化报告原话），时间戳按钮可点击直接跳转到该视频对应秒数。</p>
+  <h2 style="display:none"><span class="num">§4</span>实片对比与人工核查结论</h2>
+  <p style="font-size:14px;color:var(--ink-dim);margin:8px 0 24px;">以下缺陷均来自<strong>人工实片核查</strong>（非自动化报告原话），时间戳按钮可点击直接跳转到该视频对应秒数。</p>
 
   <div class="grid-3">
 
@@ -257,7 +288,7 @@
 
 <!-- ============ 底部结论 ============ -->
 <section>
-  <h2><span class="num">§4</span>阶段性选型与下一步</h2>
+  <h2><span class="num">§5</span>阶段性选型与下一步</h2>
   <div class="verdict">
     <p>单题实测中，HyperFrames 版式最稳、成本适中，但动效偏静态；Remotion 动效丰富，但手绘几何错位严重且成本高；Code2Video 偏向理工板书且音画脱节。</p>
     <p>下一步拟增加 2 至 3 道不同结构的新题进一步验证，并优先基于 HyperFrames 探索视觉组件与防错位优化。</p>
