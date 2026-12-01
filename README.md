@@ -8,9 +8,6 @@
 
 ## 在线访问
 
-开启 GitHub Pages 后，访问：
-- https://fftddkx-078.github.io/LLM-/cross-method/
-
-## 开启 GitHub Pages
-
-仓库 Settings → Pages → Source 选 "Deploy from a branch"，Branch 选 `main` / `(root)`，Save。
+GitHub Pages 已部署，访问：
+- **https://ffttdkx-078.github.io/LLM/** （主页，推荐）
+- https://ffttdkx-078.github.io/LLM-/cross-method/  （同内容副本）
