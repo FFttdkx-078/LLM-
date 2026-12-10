@@ -90,3 +90,24 @@ function seekVideo(route, seconds) {
 - 时间戳按钮可直接跳转到具体秒数验证
 
 底部 `§4 阶段性选型` 给出结论：路线 A 综合性价比最优，拟选定为后续二次开发的基准工程基座。
+
+
+## 2026-12-10 本地增量预览
+
+默认首页增加近期进展、六阶段表、瓶颈与其余产物分类；阶段三新增指定六支代表片。阶段一、阶段二正文与九支归档视频保留，沿用原静态页面与视觉样式。
+
+```sh
+cd /Users/sunyifei/tmp_llm_repo_KalT8P
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+- 首页：http://127.0.0.1:8765/
+- 六支代表片：http://127.0.0.1:8765/?page=stage3
+- 阶段二归档：http://127.0.0.1:8765/?page=stage2
+- 阶段一归档：http://127.0.0.1:8765/?page=archive
+
+新增文件为 videos/stage3_01_narrative.mp4、stage3_02_jiaozi_ir.mp4、stage3_03_visual_plan.mp4、stage3_04_events.mp4、stage3_05_branch_compare.mp4、stage3_06_movable_type.mp4。六支均小于 8 MB，直接复制未转码。
+
+数据来自 CODEX_WORK_SUMMARY.md 与 AUDIT_INVENTORY.md。308 为 MP4 文件数、370 为目录/运行记录数，均不等于独立实验次数；其余 302 个文件按类别合并列示，不重复计入代表片。
+
+本次未提交、未推送；待本地画面核对后发布。
