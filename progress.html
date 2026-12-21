@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>代码驱动视频生成 · 近期进展与实验全览</title>
+<meta name="description" content="代码驱动科普视频研究的阶段工作记录：累计尝试规模、六阶段推进、生成瓶颈与六支代表片；保留阶段一、阶段二归档。">
+<style>
+  :root {
+    --ink: #1b2430;
+    --ink-2: #4a5563;
+    --ink-3: #7c8797;
+    --line: #e2e5e9;
+    --line-2: #eef0f3;
+    --paper: #fbfaf7;
+    --card: #ffffff;
+    --accent: #1f3a5f;
+    --accent-2: #2f5d8a;
+    --accent-soft: #eef2f7;
+    --warn: #8a4b12;
+    --warn-soft: #fbf1e4;
+    --ok: #235c4f;
+    --ok-soft: #e9f2ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Source Han Sans CN",
+                 "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    background: var(--paper); color: var(--ink);
+    font-size: 15px; line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 40px 32px 72px; }
+
+  /* ─── Nav ─── */
+  nav.bar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(251,250,247,.94); backdrop-filter: saturate(180%) blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.bar .nav-inner {
+    max-width: 1440px; margin: 0 auto; padding: 14px 32px;
+    display: flex; gap: 4px; align-items: center; flex-wrap: wrap;
+  }
+  nav.bar .brand {
+    font-family: "Songti SC", "Source Han Serif CN", serif;
+    font-size: 15px; font-weight: 600; color: var(--ink);
+    margin-right: 22px; letter-spacing: .01em;
+  }
+  nav.bar .brand small { color: var(--ink-3); font-weight: 400; margin-left: 8px; font-size: 12px; letter-spacing: .1em; }
+  .nav-tab {
+    display: inline-block; cursor: pointer;
+    font-size: 13px; padding: 7px 16px;
+    color: var(--ink-2); border: 1px solid var(--line);
+    background: transparent; border-radius: 3px;
+    user-select: none; font-family: inherit;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .nav-tab:hover { color: var(--ink); border-color: var(--ink-3); }
+  .nav-tab.active {
+    color: var(--ink); border-color: var(--ink); background: #fff; font-weight: 600;
+  }
+
+  /* ─── Header ─── */
+  header { border-bottom: 2px solid var(--ink); padding: 36px 0 26px; margin-bottom: 36px; }
+  .eyebrow {
+    font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600; margin-bottom: 16px;
+  }
+  h1 {
+    font-family: "Songti SC", "Source Han Serif CN", serif;
+    font-size: 34px; line-height: 1.3; font-weight: 600; letter-spacing: .01em;
+  }
+  .sub { margin-top: 12px; color: var(--ink-2); max-width: 960px; }
+  .meta { margin-top: 18px; display: flex; gap: 22px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); }
+  .meta b { color: var(--ink-2); font-weight: 500; }
+
+  section { margin-bottom: 56px; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+  .sec-no {
+    font-family: "SF Mono", "Menlo", monospace; font-size: 12px;
+    color: var(--accent-2); letter-spacing: .08em;
+  }
+  h2 {
+    font-family: "Songti SC", "Source Han Serif CN", serif;
+    font-size: 23px; font-weight: 600;
+  }
+  .sec-note { margin-left: auto; font-size: 12px; color: var(--ink-3); }
+
+  /* ─── Card & Grid ─── */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 4px; padding: 22px 22px 20px;
+  }
+  .card h3 { font-size: 16.5px; font-weight: 600; margin-bottom: 2px; }
+  .card .tag {
+    display: inline-block; font-size: 11px; letter-spacing: .06em;
+    color: var(--accent-2); background: var(--accent-soft);
+    padding: 2px 8px; border-radius: 2px; margin: 8px 0 12px;
+  }
+  .card p { font-size: 13.5px; color: var(--ink-2); }
+  .card ul { margin: 10px 0 0 16px; font-size: 13px; color: var(--ink-2); }
+  .card li { margin-bottom: 4px; }
+
+  .protocol {
+    border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    background: var(--card); padding: 18px 22px; font-size: 13.5px; color: var(--ink-2);
+  }
+  .protocol + .protocol { margin-top: 12px; }
+  .protocol b { color: var(--ink); font-weight: 600; }
+  .protocol span.dot { color: var(--line); margin: 0 10px; }
+
+  /* ─── Tables ─── */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--card); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 760px; }
+  th, td { padding: 11px 16px; border-bottom: 1px solid var(--line-2); text-align: left; vertical-align: top; }
+  thead th {
+    background: #f7f6f2; font-weight: 600; font-size: 13px;
+    border-bottom: 1px solid var(--line); white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  td:first-child, th:first-child { width: 168px; color: var(--ink-2); }
+  td.num { font-variant-numeric: tabular-nums; }
+  tr.group td { background: #faf9f6; font-size: 11.5px; letter-spacing: .12em; color: var(--ink-3); padding: 7px 16px; }
+  .small { font-size: 12px; color: var(--ink-3); line-height: 1.6; }
+  .badge {
+    display: inline-block; font-size: 11px; padding: 1px 7px;
+    border-radius: 2px; margin-left: 6px; vertical-align: 1px;
+  }
+  .b-warn { color: var(--warn); background: var(--warn-soft); }
+  .b-ok { color: var(--ok); background: var(--ok-soft); }
+  .b-plain { color: var(--ink-3); background: #f1f2f4; }
+
+  /* ─── Video Pairs ─── */
+  .video-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 28px; }
+  .video-card { background: var(--card); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
+  .video-card video { width: 100%; display: block; background: #0d1117; aspect-ratio: 16 / 9; }
+  .video-meta { padding: 12px 14px 14px; }
+  .video-meta .route-label { font-size: 11px; letter-spacing: .14em; color: var(--ink-3); font-weight: 600; text-transform: uppercase; }
+  .video-meta strong { font-size: 14px; font-weight: 600; display: block; margin-top: 2px; }
+  .video-meta .kv { font-size: 12px; color: var(--ink-3); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .video-meta .sub-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; font-size: 12px; color: var(--ink-2); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .video-meta .sub-metrics b { color: var(--ink); font-weight: 500; }
+
+  .ts-issues { padding: 12px 14px 14px; border-top: 1px solid var(--line-2); }
+  .ts-issues h4 { font-size: 12px; letter-spacing: .1em; color: var(--ink-3); font-weight: 600; margin-bottom: 8px; text-transform: uppercase; }
+  .ts-issues ul { margin: 0; list-style: none; }
+  .ts-issues li { font-size: 12.5px; color: var(--ink-2); line-height: 1.6; padding: 2px 0; }
+  .ts-link {
+    display: inline-block; font-family: "SF Mono", "Menlo", monospace;
+    font-size: 11.5px; color: var(--accent-2); background: var(--accent-soft);
+    padding: 1px 6px; border-radius: 2px; margin-right: 4px;
+    cursor: pointer; text-decoration: none; letter-spacing: .02em;
+    border: 1px solid transparent; transition: border-color .15s, background .15s;
+  }
+  .ts-link:hover { border-color: var(--accent-2); background: #e2e8f0; }
+
+  details.script { padding: 10px 14px 14px; border-top: 1px solid var(--line-2); }
+  details.script summary {
+    font-size: 12px; letter-spacing: .08em; color: var(--ink-3); font-weight: 600;
+    cursor: pointer; text-transform: uppercase; user-select: none; padding: 2px 0;
+  }
+  details.script summary:hover { color: var(--ink-2); }
+  details.script p { margin-top: 10px; font-size: 13px; color: var(--ink-2); line-height: 1.8; }
+
+  /* ─── Stage section divider ─── */
+  .topic-divider {
+    margin: 56px 0 36px; padding: 20px 22px;
+    border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    background: #faf9f6; border-radius: 3px;
+  }
+  .topic-divider .num {
+    font-family: "SF Mono", "Menlo", monospace; font-size: 11px; letter-spacing: .12em;
+    color: var(--ink-3); display: block; margin-bottom: 6px;
+  }
+  .topic-divider h3 {
+    font-family: "Songti SC", "Source Han Serif CN", serif;
+    font-size: 20px; font-weight: 600; margin-bottom: 6px;
+  }
+  .topic-divider p { font-size: 13px; color: var(--ink-2); }
+
+  /* ─── Summary ─── */
+  .summary {
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 22px 0; font-size: 14.5px; color: var(--ink-2);
+  }
+  .summary ol { margin: 6px 0 0 20px; font-size: 14px; }
+  .summary li { margin-bottom: 8px; }
+
+  footer { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line);
+           font-size: 11.5px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+
+  /* ─── T1 archive (inherits above) ─── */
+  .detect { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .detect h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .detect .block { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 16px 18px; }
+  .detect .label { font-size: 11px; letter-spacing: .1em; color: var(--ink-3); margin: 10px 0 4px; }
+  .detect ul { margin: 0 0 0 16px; font-size: 12.5px; color: var(--ink-2); }
+  .detect li { margin-bottom: 3px; }
+  .detect .status { font-size: 12.5px; color: var(--ink-2); }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 1040px) {
+    .grid3, .detect { grid-template-columns: 1fr; }
+    .video-pair, .grid2 { grid-template-columns: 1fr; }
+    .wrap { padding: 24px 20px 56px; }
+    h1 { font-size: 27px; }
+    nav.bar .nav-inner { padding: 12px 20px; }
+    .nav-tab { font-size: 12px; padding: 6px 12px; }
+  }
+  @media (max-width: 560px) {
+    header { padding: 24px 0 20px; margin-bottom: 24px; }
+    h1 { font-size: 22px; }
+    nav.bar .brand { display: none; }
+    .video-meta .sub-metrics { grid-template-columns: 1fr; }
+  }
+
+  /* Incremental progress pages; retain the original visual system. */
+  [hidden] { display: none !important; }
+  .sec-head { align-items: baseline; min-width: 0; }
+  .sec-head h2 { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+  .sec-head .sec-no { flex: 0 0 auto; }
+  .sec-note { flex: 0 1 340px; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: right; }
+  .nav-archive-label { font-size: 11px; color: var(--ink-3); margin: 0 4px 0 16px; }
+  #page-progress .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 10px; }
+  #page-progress .stats .card { padding: 14px 18px; display: flex; align-items: center; gap: 18px; }
+  #page-progress .stats .stat-value { flex: 0 0 auto; font-size: 32px; margin: 0; }
+  #page-progress .stats .card h3 { margin: 0; font-size: 13px; font-weight: 500; }
+  #page-progress .core-issues { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  #page-progress .core-issues h3 { margin-bottom: 12px; line-height: 1.5; }
+  #page-progress .progress-table { min-width: 920px; table-layout: fixed; line-height: 1.8; }
+  #page-progress .progress-table th:first-child { width: 18%; }
+  #page-progress .progress-table th:nth-child(2) { width: 23%; }
+  #page-progress .progress-table th:nth-child(3) { width: 23%; }
+  #page-progress .progress-table th:nth-child(4) { width: 36%; }
+  #page-progress .progress-table td { padding: 18px 16px; }
+  #page-progress .progress-table td strong { display: block; font-size: 14px; font-weight: 600; line-height: 1.65; }
+  #page-progress .phase-date { display: block; font-size: 12px; color: var(--accent-2); margin-bottom: 8px; }
+  #page-progress .inventory-table th:nth-child(3) { width: 31%; }
+  #page-progress .inventory-table th:nth-child(4) { width: auto; }
+  @media (max-width: 1040px) {
+    #page-progress .stats .card { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 16px; }
+    #page-progress .core-issues { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    #page-progress .stats { gap: 8px; }
+    #page-progress .stats .card { padding: 12px 10px; }
+    #page-progress .stats .stat-value { font-size: 26px; }
+    #page-progress .stats .stat-value span { font-size: 12px; margin-left: 4px; }
+    #page-progress .stats .card h3 { font-size: 11px; }
+  }
+  .stat-value { display: block; color: var(--accent); font-family: "Songti SC", "Source Han Serif CN", serif; font-size: 38px; line-height: 1.2; margin-bottom: 12px; }
+  .stat-value span { font-family: inherit; font-size: 14px; margin-left: 8px; color: var(--ink-3); }
+  .stats .card h3 { font-size: 14px; margin-bottom: 6px; }
+  .overview-note { margin: 12px 0 20px; }
+  .progress-table td:first-child, .progress-table th:first-child { width: 140px; }
+  .bottlenecks .card h3 { margin-bottom: 10px; }
+  .inventory-table { min-width: 960px; table-layout: fixed; }
+  .inventory-table th:nth-child(1) { width: 190px; }
+  .inventory-table th:nth-child(2) { width: 80px; }
+  .inventory-table th:nth-child(3) { width: 42%; }
+  .directory-list { overflow-wrap: anywhere; font-size: 12px; color: var(--ink-3); }
+  .representative-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .representative-top { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+  .representative-top .tag { display: inline-block; font-size: 11px; color: var(--accent-2); background: var(--accent-soft); padding: 2px 8px; border-radius: 2px; }
+  .representative-grid .video-meta p { margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+  @media (max-width: 760px) {
+    .representative-grid { grid-template-columns: 1fr; }
+    .sec-note { flex-basis: 100%; margin-left: 28px; text-align: left; }
+    .nav-archive-label { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── 全站统一导航（brand + 最新直达 + 历史进展下拉）── -->
+<div id="site-nav"></div>
+<script src="assets/site-nav.js"></script>
+
+<!-- ── 历史分区切换（单页路由：近期全览 / 阶段三 / T2–T4 / T1 归档）── -->
+<nav class="bar" id="nav-bar">
+  <div class="nav-inner">
+    <button type="button" class="nav-tab active" data-target="progress" aria-current="page">近期进展与实验全览</button>
+    <button type="button" class="nav-tab" data-target="stage3">阶段三 · 代表成片</button>
+    <span class="nav-archive-label">归档</span>
+    <button type="button" class="nav-tab" data-target="stage2">阶段二 · T2–T4 多题对比</button>
+    <button type="button" class="nav-tab" data-target="archive">阶段一 · T1 幸存者偏差</button>
+  </div>
+</nav>
+
+<div class="wrap">
+<div class="page-container" id="page-progress">
+<header>
+  <div class="eyebrow">Research Progress · Experiment Overview</div>
+  <h1><span class="date-badge">2026-12-10</span>近期进展与实验全览 <a class="back-latest" href="index.html">← 返回最新进展</a></h1>
+  <p class="sub">围绕中文科普视频的自动生成，从知识结构与旁白同步出发，逐步测试统一底座、视觉规划、动作求解、现成素材与动态构图。每次调整都针对上一阶段暴露的具体问题。</p>
+  <div class="meta"><span><b>更新</b> 2026-12-10</span><span><b>研究范围</b> 中文科普视频、矢量动作与动态海报</span></div>
+</header>
+<div class="stats" aria-label="累计尝试规模">
+  <div class="card"><span class="stat-value">308<span>支</span></span><h3>累计渲染 MP4</h3></div>
+  <div class="card"><span class="stat-value">370<span>条</span></span><h3>实验及运行记录</h3></div>
+  <div class="card"><span class="stat-value">数十<span>组</span></span><h3>探索与诊断目录</h3></div>
+</div>
+<p class="small overview-note">页面仅选取 6 支代表成片，其余大量诊断与失败尝试在底部汇总。</p>
+<section>
+  <div class="sec-head"><span class="sec-no">01</span><h2>研究演进：每一步为了解决什么，为何调整方向</h2></div>
+  <div class="table-wrap"><table class="progress-table"><thead><tr><th>阶段与日期</th><th>要解决的问题</th><th>本轮采用的做法</th><th>发现的问题</th></tr></thead><tbody>
+<tr><td><span class="phase-date">① 12/4—5</span><strong>知识到解释动作</strong></td><td>前期端到端直接写代码时，画面经常与旁白脱节，缺乏统一结构约束。</td><td>用五层 IR 规范统一引用对象，通过旁白词锚定编译动画时序。</td><td>句内锚定跑通，960 帧的碰撞与越界检测为 0；但不同知识结构的接口分裂，难以复用。</td></tr>
+<tr><td><span class="phase-date">② 12/5</span><strong>统一底座与严格质检</strong></td><td>上一步接口分裂，希望用统一底座、严格词面素材匹配与机器质检管理整片。</td><td>在条件、层级、因果多题材上运行统一自动管线与机器 QA。</td><td>限制收紧后，生成结果偏向文字与箭头。交子整片 47.55 秒通过 QA，视觉表达却退化；条件与层级题材仍因重复和重叠失败。</td></tr>
+<tr><td><span class="phase-date">③ 12/7</span><strong>先规划再写 SVG</strong></td><td>统一模板限制过死、画面退化，尝试将视觉规划与代码生成分开。</td><td>对比直接生成与先输出结构化视觉规划表两种条件，并迭代规划表 v2。</td><td>规划表方便了代码前审查，但模型仍无法准确安排空间。682 帧中分别有 404、236 帧出现重叠候选，v2 越界 312 帧，画面没有改善。</td></tr>
+<tr><td><span class="phase-date">④ 12/8</span><strong>可执行事件层与几何动作求解</strong></td><td>静态视觉规划难以落实为动态过程，需要明确物体在每个时刻如何运动。</td><td>拆分物体身份与状态，在搬运负担题材上测试可执行事件门控与 2×2 动作求解。</td><td>几何求解消除了骨长误差与支撑脚漂移，却引入最高 75.60px 的单帧跳变；事件层续跑仍有 177 帧路径裁切。空间几何正确，动作仍可能不连贯。</td></tr>
+<tr><td><span class="phase-date">⑤ 12/8—9</span><strong>剥离绘图，改用现成 SVG 自动做动画</strong></td><td>从零画图与控制几何接连出现空间和动作问题，尝试剥离绘图环节。</td><td>输入立冬海报与树枝 SVG，测试海报整体动效、树枝刚体旋转与连续形变。</td><td>淡入与整体刚体变换可行，但海报动效单调、短句停留不足；树枝形变末帧偏移 19.41 个 SVG 单位，无法循环，自然物体运动仍未解决。</td></tr>
+<tr><td><span class="phase-date">⑥ 12/9—10</span><strong>动态构图与字幕契约原型</strong></td><td>全自动生成受阻，转而测试明确的动态构图与字幕规则能将成片改善到什么程度。</td><td>在交子与毕昇活字印刷上，用手动编写的构图契约跑通原型。</td><td>手写原型的越界与文字重叠检测为 0，人工规则能够控制布局；大模型如何自动迁移这些规则到新题材仍是待解决的问题。</td></tr>
+</tbody></table></div>
+</section>
+<section>
+  <div class="sec-head"><span class="sec-no">02</span><h2>积累下来的核心问题</h2></div>
+  <div class="core-issues">
+    <article class="card"><span class="tag">约束与表达力</span><h3>约束与表达力的矛盾</h3><p>放开约束让模型自由绘制，会出现碰撞、越界和画面失控；收紧底座与素材匹配规则，画面又退化为文字加箭头。多轮试验中，加约束的效果反复不如不加。</p></article>
+    <article class="card"><span class="tag">质检与观感</span><h3>机器质检与真实观感脱节</h3><p>碰撞、越界和骨长误差等指标通过后，成片仍可能缺乏视觉层级、动作不自然。修正几何误差还可能引入剧烈的单帧跳变，现有指标难以指导整体观感的改善。</p></article>
+    <article class="card"><span class="tag">绘图与动效</span><h3>绘图与动效深度耦合，换现成素材仍受限</h3><p>模型从零绘制复杂图形困难；跳过绘图、输入现成 SVG 后，稳定实现的动作仍集中在渐显和刚体变换。自然运动与连续形变没有解决，自动化链路前后受阻。</p></article>
+  </div>
+</section>
+<section>
+  <div class="sec-head"><span class="sec-no">03</span><h2>其余零散尝试汇总</h2></div>
+  <div class="table-wrap"><table class="inventory-table"><thead><tr><th>探索类别</th><th>视频数</th><th>对应目录</th><th>尝试与发现</th></tr></thead><tbody>
+<tr><td>视觉风格多轮探针</td><td class="num">15</td><td class="directory-list">visual_style_probe</td><td>尝试替换造型与画面风格，但没有解决图形解释旁白的问题。</td></tr>
+<tr><td>机制绑定、语义与交接</td><td class="num">14</td><td class="directory-list">mechanism_binding_probe_01, mechanism_semantics_probe_01, object_handoff_probe_01, flow_relation_probe_01</td><td>尝试让动作绑定知识机制与对象交接，交接过程仍出现越界和重叠。</td></tr>
+<tr><td>手绘笔记与 VLM 流程探针</td><td class="num">8</td><td class="directory-list">sketchnote_probe</td><td>尝试用手绘笔记风格和视觉模型反馈改善画面，多轮修订后仍未形成稳定效果。</td></tr>
+<tr><td>选择与对比投影</td><td class="num">16</td><td class="directory-list">choice_projection_review, comparison_projection_review, model_choice_planner_review, retained_projection_review, unseen_choice_probe</td><td>尝试统一选择与对比关系的投影表达，规划与表现仍需反复修订。</td></tr>
+<tr><td>晋升、层级与生命周期</td><td class="num">13</td><td class="directory-list">progression_relation_review, T4_motion_activity_probe_01, lifecycle_asset_review</td><td>尝试表达晋升和层级变化，多轮测试后构图与动效仍未达到设计要求。</td></tr>
+<tr><td>叙事节拍与场景调度</td><td class="num">12</td><td class="directory-list">narrative_beats_review, scene_direction_probe_01</td><td>尝试按叙事节拍安排动作与场景，规划和调度接口仍无法统一衔接。</td></tr>
+<tr><td>状态、动作与分镜时序</td><td class="num">18</td><td class="directory-list">state_runtime_review, staging_review, semantic_action_review</td><td>尝试明确状态变化和分镜时序，检查分工逐步清楚，画面质量仍不稳定。</td></tr>
+<tr><td>顺序关系、连接与迁移</td><td class="num">12</td><td class="directory-list">order_composition_probe_01, order_connection_probe_01, order_narrative_actions_probe_01, order_planner_transfer_01, order_rank_contract_probe_01, order_transfer_T10_01</td><td>尝试复用顺序与连接规则，几何检查有所改善，仍有规划失败和冗余总览。</td></tr>
+<tr><td>全字段与意图规划</td><td class="num">4</td><td class="directory-list">model_intent_review, model_planner_review</td><td>尝试由意图规划替代全字段填写，输入简化了，画面仍受预设表现限制。</td></tr>
+<tr><td>多题自动生成、规划、构图及回归</td><td class="num">149</td><td class="directory-list">ir_next/T2–T5_*、semantic_visual_*、visual_*、factorial_motion_*、jiaozi_* 及质检目录</td><td>尝试贯通多题自动生成，反复遇到生成失败、质检失败与画面退化。</td></tr>
+<tr><td>组件投影与根目录旧片</td><td class="num">14</td><td class="directory-list">visual_component_runtime_review、outputs/ 根目录视频</td><td>尝试用组件投影组织早期成片，后续仍需解决跨场景衔接与构图问题。</td></tr>
+<tr><td>工作副本中的视频</td><td class="num">27</td><td class="directory-list">work/ 下 T2–T5、route-review、state_runtime_checks</td><td>用于开发阶段检查多题渲染与组件状态，逐步暴露时序和接口问题。</td></tr>
+<tr><td>其他契约、反例与研究材料</td><td class="num">0</td><td class="directory-list">action_effect_probe_01, asset_capability_contract_review, ir_next, research_review_seedance_20261209, visual_ir_v2_examples, visual_ir_v2_toolkit</td><td>围绕动作归因、资产能力和扩展契约整理规范与反例，停留在文档和预检阶段。</td></tr>
+</tbody></table></div>
+</section>
+</div>
+
+<div class="page-container" id="page-stage3" hidden>
+<header><div class="eyebrow">Stage 3 · Selected Experiments</div><h1><span class="date-badge">2026-12-10</span>阶段三 · 代表成片 <a class="back-latest" href="index.html">← 返回最新进展</a></h1><p class="sub">按方法推进顺序精选 6 支视频：句内解释动作、统一 IR、视觉规划表、可执行事件、矢量形变与动态构图契约。卡片列出各自检查范围与已知问题。</p><div class="meta"><span><b>成片区间</b> 2026-12-04—12-10</span><span><b>播放</b> 点击各片独立播放</span></div></header>
+<div class="representative-grid"><article class="video-card">
+  <div class="representative-top"><span class="sec-no">01</span><span class="tag">DeepSeek 生成</span></div>
+  <video controls preload="metadata" playsinline src="videos/stage3_01_narrative.mp4" aria-label="句内解释动作 · 等级关系"></video>
+  <div class="video-meta"><strong>句内解释动作 · 等级关系</strong><div class="kv">960 帧 · 32 秒</div><p>登记范围内碰撞与越界为 0。旁白词锚可编译为句内动作；构图、节奏与动效作用尚未通过视觉验收。</p></div>
+</article><article class="video-card">
+  <div class="representative-top"><span class="sec-no">02</span><span class="tag">DeepSeek 生成</span></div>
+  <video controls preload="metadata" playsinline src="videos/stage3_02_jiaozi_ir.mp4" aria-label="统一底座 · 交子因果整片"></video>
+  <div class="video-meta"><strong>统一底座 · 交子因果整片</strong><div class="kv">1,426 帧 · 47.552 秒</div><p>机器 QA 通过，最长连续静止 3.667 秒；该片复用了已有旁白与 IR 产物。五拍主要沿用文字对象与定向箭头，画面未充分呈现负担与信用机制。</p></div>
+</article><article class="video-card">
+  <div class="representative-top"><span class="sec-no">03</span><span class="tag">DeepSeek 生成</span></div>
+  <video controls preload="metadata" playsinline src="videos/stage3_03_visual_plan.mp4" aria-label="视觉规划表 · 交子短探针"></video>
+  <div class="video-meta"><strong>视觉规划表 · 交子短探针</strong><div class="kv">682 帧 · 22.741 秒</div><p>先生成规划表再生成 SVG；重叠候选涉及 236 帧，未通过该项筛查。规划便于审查，尚未形成成片视觉优势。</p></div>
+</article><article class="video-card">
+  <div class="representative-top"><span class="sec-no">04</span><span class="tag">DeepSeek 生成</span></div>
+  <video controls preload="metadata" playsinline src="videos/stage3_04_events.mp4" aria-label="视觉事件层 · 身份与状态分离"></video>
+  <div class="video-meta"><strong>视觉事件层 · 身份与状态分离</strong><div class="kv">682 帧 · 22.741 秒</div><p>事件契约通过并完成渲染；路径越界与安全对象裁切均涉及同一批 177 帧。主体偏小、构图与动作解释力仍不足。</p></div>
+</article><article class="video-card">
+  <div class="representative-top"><span class="sec-no">05</span><span class="tag">刚体与形变对照</span></div>
+  <video controls preload="metadata" playsinline src="videos/stage3_05_branch_compare.mp4" aria-label="树枝运动 · 刚体与矢量形变"></video>
+  <div class="video-meta"><strong>树枝运动 · 刚体与矢量形变</strong><div class="kv">每臂 240 帧 · 8 秒</div><p>整组旋转与连续路径形变同步对照；形变首帧与锚点检查通过，但末帧最大偏移 19.41 个原 SVG 单位，循环失败。</p></div>
+</article><article class="video-card">
+  <div class="representative-top"><span class="sec-no">06</span><span class="tag">契约原型测试</span></div>
+  <video controls preload="metadata" playsinline src="videos/stage3_06_movable_type.mp4" aria-label="动态构图契约 · 毕昇活字印刷"></video>
+  <div class="video-meta"><strong>动态构图契约 · 毕昇活字印刷</strong><div class="kv">1,372 帧 · 45.739 秒</div><p>构图契约与类型检查通过，DOM 越界与文字重叠检测为 0；手写规则已跑通交子与活字印刷原型，自动生成与新题材迁移仍待验证。</p></div>
+</article></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAGE STAGE 2 —— 统一简报 · T2 / T3 / T4
+     ═══════════════════════════════════════════════════════════ -->
+<div class="page-container" id="page-stage2-t2t4" hidden>
+
+<header>
+  <div class="eyebrow">Stage 2 · Unified Brief Multi-Topic · A vs B</div>
+  <h1><span class="date-badge">2026-12-02</span>统一简报 · 三道人文科普题的路线对比 <a class="back-latest" href="index.html">← 返回最新进展</a></h1>
+  <p class="sub">三道不同结构的人文科普题（时间线演进、二维博弈矩阵、层级制度拆解），注入统一事实简报与必含知识点，路线 A（HyperFrames 官方渲染器）与路线 B（Remotion 官方 Skills）各产出一支中文科普短片。以下数据均来自本次单次完整运行，所有重试与失败已计入总指标。</p>
+  <div class="meta">
+    <span><b>主题</b> T2 货币的演变 · T3 囚徒困境 · T4 古代科举的晋升之路</span>
+    <span><b>成片规格</b> 1920×1080 · 30fps · H.264 yuv420p · AAC · faststart</span>
+    <span><b>日期</b> 2026-12-01</span>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head"><span class="sec-no">01</span><h2>路线与架构</h2><span class="sec-note">本轮只有 A / B 两条路线</span></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>路线 A · HyperFrames 官方渲染器</h3>
+      <span class="tag">HTML / CSS / SVG</span>
+      <p>以官方 Runner 为核心，场景由 HTML 与内联 SVG 构成，逐幕生成后拼接为单一合成。</p>
+      <ul>
+        <li>分镜与旁白 → 逐幕场景代码 → 确定性 check → 首渲 → 视觉审稿</li>
+        <li>时间轴由每幕音频时长决定</li>
+        <li>视觉审稿输入：按幕三联图（入场 / 中段 / 退场）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>路线 B · Remotion 官方 Skills</h3>
+      <span class="tag">React / TSX</span>
+      <p>以官方 Skills 规范约束代码生成，逐幕编写 TSX 组件，按帧驱动动画与音频。</p>
+      <ul>
+        <li>分镜与旁白 → 逐幕 TSX → tsc 类型检查 → 首渲 → 视觉审稿</li>
+        <li>每幕帧数由 Edge-TTS 实测时长换算</li>
+        <li>视觉审稿输入：每幕 2 帧抽帧</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">02</span><h2>实验口径</h2></div>
+  <div class="protocol">
+    <b>统一输入</b>：三道不同结构的人文科普题（T2 时间线演进、T3 二维博弈矩阵、T4 层级制度拆解），均注入统一事实简报与必含知识点，约束旁白纯汉字 160–210 字、目标成片 45–60 秒、严禁编造外部数字。
+  </div>
+  <div class="protocol">
+    <b>统一模型与规格</b>：代码生成 deepseek-chat<span class="dot">·</span>视觉审稿 gemini-4-hydrogen（reasoning_effort=none）<span class="dot">·</span>视觉返修上限 1 轮<span class="dot">·</span>Edge-TTS zh-CN-XiaoxiaoNeural（+15%）<span class="dot">·</span>1920×1080 / 30fps / H.264 yuv420p / AAC / faststart<span class="dot">·</span>思源黑体 / 思源宋体字幕
+  </div>
+  <div class="protocol">
+    <b>统计口径</b>：仅展示 T2–T4 逐题客观数据，不与 T1 合并，不计算跨题平均分或总分<span class="dot">·</span>A / B 审稿输入方式不同（A 为按幕三联图，B 为每幕 2 帧），不横向比较检出条数<span class="dot">·</span>reasoning_tokens 接口未返回则统一标注「未返回」<span class="dot">·</span>所有重试与失败必须计入总指标，严禁隐藏<span class="dot">·</span>生成与首渲耗时统一排除 storyboard 阶段
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">03</span><h2>多题总指标</h2><span class="sec-note">与对账后 00_多题总指标对比.md 逐项一致</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>指标</th>
+          <th>T2-A</th><th>T2-B</th>
+          <th>T3-A</th><th>T3-B</th>
+          <th>T4-A</th><th>T4-B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="group"><td colspan="7">成片</td></tr>
+        <tr><td>成片时长（s）</td><td class="num">51.20</td><td class="num">45.97</td><td class="num">34.27</td><td class="num">41.60</td><td class="num">48.87</td><td class="num">49.94</td></tr>
+        <tr><td>TTS 音频总时长（s）</td><td class="num">51.17</td><td class="num">44.55</td><td class="num">34.25</td><td class="num">40.23</td><td class="num">48.86</td><td class="num">48.48</td></tr>
+        <tr><td>旁白纯汉字数</td><td class="num">228<span class="badge b-warn">超上限</span></td><td class="num">204</td><td class="num">151<span class="badge b-warn">低于下限</span></td><td class="num">183</td><td class="num">215<span class="badge b-warn">超上限</span></td><td class="num">220<span class="badge b-warn">超上限</span></td></tr>
+        <tr><td>体积（MB）</td><td class="num">2.77</td><td class="num">7.22</td><td class="num">1.87</td><td class="num">4.47</td><td class="num">3.92</td><td class="num">5.24</td></tr>
+        <tr><td>场景数</td><td class="num">7</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">8</td></tr>
+
+        <tr class="group"><td colspan="7">分段耗时（s）</td></tr>
+        <tr><td>生成与首渲</td><td class="num">160.1</td><td class="num">237.4</td><td class="num">80.6</td><td class="num">267.4</td><td class="num">83.7</td><td class="num">245.9</td></tr>
+        <tr><td>审稿与返修</td><td class="num">77.9</td><td class="num">226.1</td><td class="num">14.5</td><td class="num">850.4</td><td class="num">76.3</td><td class="num">183.4</td></tr>
+        <tr><td>端到端</td><td class="num">238.0</td><td class="num">469.0</td><td class="num">95.1</td><td class="num">1123.2<span class="badge b-warn">首轮审稿 581s</span></td><td class="num">160.0</td><td class="num">438.6</td></tr>
+
+        <tr class="group"><td colspan="7">文本 Token · deepseek-chat</td></tr>
+        <tr><td>入 / 出</td><td class="num">32,124 / 9,830</td><td class="num">42,195 / 37,014</td><td class="num">17,825 / 7,734</td><td class="num">47,658 / 41,109</td><td class="num">32,747 / 11,150</td><td class="num">38,404 / 34,704</td></tr>
+        <tr><td>调用次数</td><td class="num">3</td><td class="num">12</td><td class="num">2</td><td class="num">15</td><td class="num">3</td><td class="num">12</td></tr>
+
+        <tr class="group"><td colspan="7">视觉 Token · gemini-4-hydrogen</td></tr>
+        <tr><td>入 / 出</td><td class="num">35,573 / 4,897</td><td class="num">55,481 / 3,445</td><td class="num">18,733 / 1,684</td><td class="num">52,996 / 2,860</td><td class="num">37,801 / 3,828</td><td class="num">55,120 / 3,772</td></tr>
+        <tr><td>调用次数</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">2</td></tr>
+        <tr><td>reasoning_tokens</td><td colspan="6" class="small">六次运行中接口均未返回该字段，统一标注「未返回」，未做补零或折算。</td></tr>
+
+        <tr class="group"><td colspan="7">审稿结果与静音</td></tr>
+        <tr><td>首轮 → 末轮</td><td>2 项 → 0</td><td class="num">58 → 58</td><td>0 项 → 0</td><td class="num">45 → 58</td><td>2 项 → 0</td><td class="num">62 → 72</td></tr>
+        <tr><td>返修轮数</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+        <tr><td>静音 ≤1s / ≥1.5s</td><td class="num">10 / 0</td><td class="num">8 / 0</td><td class="num">8 / 0</td><td class="num">8 / 0</td><td class="num">8 / 0</td><td class="num">8 / 0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="margin-top:10px">B 的生成与首渲含 TTS、逐幕 TSX、tsc、渲染与后处理（统一排除 storyboard 阶段，以便与 T2 / T3 口径一致）；A 该字段来自 runner 官方 phase 统计。所有六支成片均为单次完整运行产物，含 T2-B 首次字体路径 1 秒退出无 Token 与 T3-B 首轮 581s 异常审稿。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">04</span><h2>分题成片对比</h2><span class="sec-note">每题双列展示，时间戳可点击跳转</span></div>
+
+  <!-- ══ T2 ══ -->
+  <div class="topic-divider">
+    <span class="num">TOPIC · 02</span>
+    <h3>T2 · 货币的演变</h3>
+    <p>时间线演进类主题，从以物易物 → 海贝 → 金属铸币 → 交子纸币 → 现代电子支付；旁白 204–228 字，成片 45.97–51.20s。</p>
+  </div>
+
+  <div class="video-pair">
+    <!-- T2-A -->
+    <div class="video-card" id="t2-a-video">
+      <video controls preload="metadata" playsinline src="videos/T2_A_HyperFrames.mp4"></video>
+      <div class="video-meta">
+        <div class="route-label">Route A · HyperFrames 官方</div>
+        <strong>7 幕 · 51.20 s · 2.77 MB</strong>
+        <div class="kv">端到端 238.0 s · 文本 32,124/9,830 · 视觉 35,573/4,897</div>
+        <div class="sub-metrics">
+          <div><b>旁白</b> 228 字（超上限）</div>
+          <div><b>审稿</b> 2 项 → 0 项</div>
+          <div><b>返修</b> 1 / 1 轮</div>
+          <div><b>静音</b> 10 段 ≤1s · 0 段 ≥1.5s</div>
+        </div>
+      </div>
+      <details class="script">
+        <summary>旁白全文 · 228 字</summary>
+        <p>很久以前，人们只能以物易物，可这要求双方恰好都需要对方的东西，成交极难。于是天然实物货币出现了。商周时期，海贝在中原广泛流通，成为财富的象征。直到今天，财、货、贵、贱这些字仍带着贝字旁，那是三千年前留下的印记。可海贝难分割、难携带。秦朝统一后铸造圆形方孔半两钱，重量与形制第一次有了标准。到北宋四川，铁钱沉重难运，商铺联合发行交子，后由官府接管，成为世界最早的纸币之一。今天，电子支付成为主流。它转移的并不是纸钞，而是银行账户里的存款数字。从海贝到一串数字，货币的形态一直在变，而支撑它的信用，始终跟着交易的需求演进。</p>
+      </details>
+      <div class="ts-issues">
+        <h4>实测问题 · 可点击时间戳跳转</h4>
+        <ul>
+          <li><span class="ts-link" data-sec="14.0">00:14</span>—<span class="ts-link" data-sec="20.0">00:20</span> 拼字错写为「贝才 / 贝货 / 贝贵 / 贝贱」</li>
+          <li><span class="ts-link" data-sec="20.5">00:20.5</span><span class="ts-link" data-sec="28.0">00:28</span><span class="ts-link" data-sec="36.5">00:36.5</span> 切幕空黑屏</li>
+          <li>结尾标语「信用不变」与旁白「信用演进」矛盾</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- T2-B -->
+    <div class="video-card" id="t2-b-video">
+      <video controls preload="metadata" playsinline src="videos/T2_B_Remotion.mp4"></video>
+      <div class="video-meta">
+        <div class="route-label">Route B · Remotion 官方 Skills</div>
+        <strong>8 幕 · 45.97 s · 7.22 MB</strong>
+        <div class="kv">端到端 469.0 s（含首次失败）· 文本 42,195/37,014 · 视觉 55,481/3,445</div>
+        <div class="sub-metrics">
+          <div><b>旁白</b> 204 字</div>
+          <div><b>审稿</b> 58 → 58 分</div>
+          <div><b>返修</b> 1 / 1 轮</div>
+          <div><b>静音</b> 8 段 ≤1s · 0 段 ≥1.5s</div>
+        </div>
+      </div>
+      <details class="script">
+        <summary>旁白全文 · 204 字</summary>
+        <p>早期人类以物易物，得双方恰好需要对方的东西，效率极低。后来天然实物货币登场，商周时期海贝广泛流通，很多财富汉字都带贝字旁。实物不易分割携带，金属铸币随之兴起，秦朝统一为圆形方孔半两钱。到北宋四川，铁钱沉重难带，长途贸易实在不方便。商铺于是联合发行早期纸币交子，后来由官府接管发行。交子被学界普遍视为世界上最早正式流通的纸币之一。现代电子支付成为主流，它本质是高效转移账户里的存款价值。从海贝到电子支付，货币的载体形态与信用基础始终随交易需求演进。</p>
+      </details>
+      <div class="ts-issues">
+        <h4>实测问题 · 可点击时间戳跳转</h4>
+        <ul>
+          <li><span class="ts-link" data-sec="0.0">00:00</span>—<span class="ts-link" data-sec="4.0">00:04</span> 人物与物品图形画残</li>
+          <li><span class="ts-link" data-sec="30.0">00:30</span>—<span class="ts-link" data-sec="32.0">00:32</span> 卡片上下碰撞且出现 6 个乱码方块</li>
+          <li><span class="ts-link" data-sec="34.0">00:34</span>—<span class="ts-link" data-sec="38.0">00:38</span> 手机界面遮挡左侧底层文字</li>
+          <li><span class="ts-link" data-sec="44.0">00:44</span> 边缘裁切文字</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ T3 ══ -->
+  <div class="topic-divider">
+    <span class="num">TOPIC · 03</span>
+    <h3>T3 · 囚徒困境</h3>
+    <p>二维博弈矩阵类主题，需稳定呈现 2×2 收益矩阵并保持四幕数值前后一致；旁白 151–183 字，成片 34.27–41.60s（均略低于 45s 约束下限）。</p>
+  </div>
+
+  <div class="video-pair">
+    <!-- T3-A -->
+    <div class="video-card" id="t3-a-video">
+      <video controls preload="metadata" playsinline src="videos/T3_A_HyperFrames.mp4"></video>
+      <div class="video-meta">
+        <div class="route-label">Route A · HyperFrames 官方</div>
+        <strong>8 幕 · 34.27 s · 1.87 MB</strong>
+        <div class="kv">端到端 95.1 s · 文本 17,825/7,734 · 视觉 18,733/1,684</div>
+        <div class="sub-metrics">
+          <div><b>旁白</b> 151 字（低于下限）</div>
+          <div><b>审稿</b> 0 项（首轮即通过）</div>
+          <div><b>返修</b> 0 轮</div>
+          <div><b>静音</b> 8 段 ≤1s · 0 段 ≥1.5s</div>
+        </div>
+      </div>
+      <details class="script">
+        <summary>旁白全文 · 151 字</summary>
+        <p>两名同案嫌疑人被分别关押，谁也听不到对方的声音。每人只有两个选择：沉默，或者坦白。四种结局摆成一张表，数字是各自要坐的年数，越少越好。如果对方沉默，我坦白就能免刑，比坐一年划算。如果对方坦白，我也坦白，五年总好过十年。无论对方怎么选，坦白对我都更有利。两人各自理性，结果各判五年，比一起沉默更糟。个体理性带来集体双输，价格战与军备竞赛都是如此。</p>
+      </details>
+      <div class="ts-issues">
+        <h4>实测问题 · 可点击时间戳跳转</h4>
+        <ul>
+          <li>成片 34.27 s 与旁白 151 字均低于 45 s / 160 字约束下限</li>
+          <li><span class="ts-link" data-sec="24.5">00:24.5</span><span class="ts-link" data-sec="29.0">00:29.0</span> 切幕空黑屏</li>
+          <li>核心矩阵逻辑与数值准确，但视觉偏纯字卡</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- T3-B -->
+    <div class="video-card" id="t3-b-video">
+      <video controls preload="metadata" playsinline src="videos/T3_B_Remotion.mp4"></video>
+      <div class="video-meta">
+        <div class="route-label">Route B · Remotion 官方 Skills</div>
+        <strong>8 幕 · 41.60 s · 4.47 MB</strong>
+        <div class="kv">端到端 1123.2 s · 文本 47,658/41,109 · 视觉 52,996/2,860</div>
+        <div class="sub-metrics">
+          <div><b>旁白</b> 183 字</div>
+          <div><b>审稿</b> 45 → 58 分</div>
+          <div><b>返修</b> 1 / 1 轮 · tsc_fix=1</div>
+          <div><b>静音</b> 8 段 ≤1s · 0 段 ≥1.5s</div>
+        </div>
+      </div>
+      <details class="script">
+        <summary>旁白全文 · 183 字</summary>
+        <p>两名同案嫌疑人被分开审讯，彼此无法沟通，只能各自做选择。每人只有沉默或坦白两条路，收益就看这张二乘二刑期表。假设对方沉默，你坦白就能免刑，零年当然好过一年。假设对方坦白，你也坦白只判五年，沉默却要坐满十年。无论对方怎么选，坦白对你都更划算，这就是占优策略。两人各自理性一算，都选了坦白，结果各判五年。可要是都沉默，本来各判一年，个体理性却带来集体双输。这种结构就像行业恶性价格战，也像两国军备竞赛，谁都不敢先停。</p>
+      </details>
+      <div class="ts-issues">
+        <h4>实测问题 · 可点击时间戳跳转</h4>
+        <ul>
+          <li>四处 2×2 矩阵数值全错且前后矛盾：<br>
+            · <span class="ts-link" data-sec="6.0">00:06</span>—<span class="ts-link" data-sec="10.0">00:10</span> 行列标签与数值颠倒<br>
+            · <span class="ts-link" data-sec="12.0">00:12</span>—<span class="ts-link" data-sec="14.0">00:14</span> 错位高亮<br>
+            · <span class="ts-link" data-sec="16.0">00:16</span>—<span class="ts-link" data-sec="20.0">00:20</span> 数值改写为 10/10 与 5/5，与经典矩阵不符<br>
+            · <span class="ts-link" data-sec="26.0">00:26</span>—<span class="ts-link" data-sec="28.0">00:28</span> 凭空编出 3 年刑期</li>
+          <li><span class="ts-link" data-sec="8.0">00:08</span> 底部标签撞穿字幕</li>
+          <li>总耗时 1123.2 s，其中首轮审稿 581.0 s 为本次六次运行中最长单段</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ T4 ══ -->
+  <div class="topic-divider">
+    <span class="num">TOPIC · 04</span>
+    <h3>T4 · 古代科举的晋升之路</h3>
+    <p>层级制度拆解类主题，需依次呈现童试 → 乡试 → 会试 → 殿试四级进阶结构；旁白 215–220 字（均超 210 上限），成片 48.87–49.94 s。</p>
+  </div>
+
+  <div class="video-pair">
+    <!-- T4-A -->
+    <div class="video-card" id="t4-a-video">
+      <video controls preload="metadata" playsinline src="videos/T4_A_HyperFrames.mp4"></video>
+      <div class="video-meta">
+        <div class="route-label">Route A · HyperFrames 官方</div>
+        <strong>8 幕 · 48.87 s · 3.92 MB</strong>
+        <div class="kv">端到端 160.0 s · 文本 32,747/11,150 · 视觉 37,801/3,828</div>
+        <div class="sub-metrics">
+          <div><b>旁白</b> 215 字（超上限）</div>
+          <div><b>审稿</b> 2 项 → 0 项</div>
+          <div><b>返修</b> 1 / 1 轮</div>
+          <div><b>静音</b> 8 段 ≤1s · 0 段 ≥1.5s</div>
+        </div>
+      </div>
+      <details class="script">
+        <summary>旁白全文 · 215 字</summary>
+        <p>科举制创立于隋代，发展于唐代，到明清才长成最完备的模样。入门是童试，县试、府试、院试一路考下来，过了院试便称生员，也就是秀才。再上一层是乡试，每三年在省城举行，考中者称举人，第一名唤作解元。到举人这一步，才算真正取得入仕资格，寒门子弟从此有了做官的门径。次年春天进京，由礼部主持会试，考中者称贡士，第一名叫会元。最高一级是殿试，皇帝亲自主持，只排名次不再落榜，统统称为进士。一甲前三名，便是状元、榜眼、探花，是无数读书人一生的顶点。它打破了门阀垄断，拓宽了寒门上升之路，却在八股取士里渐渐僵化。</p>
+      </details>
+      <div class="ts-issues">
+        <h4>实测问题 · 可点击时间戳跳转</h4>
+        <ul>
+          <li><span class="ts-link" data-sec="12.0">00:12</span><span class="ts-link" data-sec="30.0">00:30</span><span class="ts-link" data-sec="36.0">00:36</span><span class="ts-link" data-sec="42.0">00:42</span> 共 4 处切幕空黑屏，且 00:36 漏画「进士」</li>
+          <li><span class="ts-link" data-sec="24.0">00:24</span> 画面回退写为「做官资格」，与旁白递进不符</li>
+          <li>后半段偏纯字卡</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- T4-B -->
+    <div class="video-card" id="t4-b-video">
+      <video controls preload="metadata" playsinline src="videos/T4_B_Remotion.mp4"></video>
+      <div class="video-meta">
+        <div class="route-label">Route B · Remotion 官方 Skills</div>
+        <strong>8 幕 · 49.94 s · 5.24 MB</strong>
+        <div class="kv">端到端 438.6 s · 文本 38,404/34,704 · 视觉 55,120/3,772</div>
+        <div class="sub-metrics">
+          <div><b>旁白</b> 220 字（超上限）</div>
+          <div><b>审稿</b> 62 → 72 分（仍 fail）</div>
+          <div><b>返修</b> 1 / 1 轮</div>
+          <div><b>静音</b> 8 段 ≤1s · 0 段 ≥1.5s</div>
+        </div>
+      </div>
+      <details class="script">
+        <summary>旁白全文 · 220 字</summary>
+        <p>科举制创立于隋代，发展于唐代，到明清才形成最完备的四级进阶结构。入门先过童试，县试府试院试一路考，通过院试就叫生员，俗称秀才。成了秀才就能进官学读书，还能享受部分赋役优免，算是踏进门槛了。再往上就是乡试，每三年在省城考一回，中了叫举人，第一名喊解元。考中举人就取得了入仕资格，寒门子弟的上升通道，从这里真正打开。第二年春天进京，由礼部主持会试，考中的称贡士，第一名是会元。最高一级殿试由皇帝亲自主持，只排名次不再落榜，统称进士。一甲前三名就是状元榜眼探花，科举打破门阀垄断，却也因八股渐趋僵化。</p>
+      </details>
+      <div class="ts-issues">
+        <h4>实测问题 · 可点击时间戳跳转</h4>
+        <ul>
+          <li><span class="ts-link" data-sec="14.0">00:14</span>—<span class="ts-link" data-sec="18.0">00:18</span> 官学门板旋转轴心错乱翻转盖顶</li>
+          <li><span class="ts-link" data-sec="22.0">00:22</span>—<span class="ts-link" data-sec="24.0">00:24</span> 弹窗撞穿顶部胶囊与底部字幕</li>
+          <li><span class="ts-link" data-sec="28.0">00:28</span>—<span class="ts-link" data-sec="30.0">00:30</span> 人物剪影漂浮脱框</li>
+          <li><span class="ts-link" data-sec="40.0">00:40</span> 自行扩写二甲 / 三甲</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">05</span><h2>客观小结</h2><span class="sec-note">纯事实归纳，不含工具选型结论</span></div>
+  <div class="summary">
+    <ol>
+      <li><b>语义到视觉的映射失配</b>：自由绘制在缺乏明确约束时失控（T2-B 画残、T3-B 矩阵数值自相矛盾），同时多条路线后期退化为纯字卡（T3-A、T4-A 后半段）。</li>
+      <li><b>逐幕独立生成导致跨场景状态不一致</b>：矩阵数值前后矛盾（T3-B 四幕）、旁白递进但画面回退（T4-A 「做官资格」一幕）。</li>
+      <li><b>事后 VLM 视觉审稿的漏检与修复不收敛</b>：三条 B 路线返修后分数不升反降或未过（T2-B 58→58、T3-B 45→58、T4-B 62→72 仍 fail），返修并未收敛。</li>
+    </ol>
+  </div>
+</section>
+
+</div><!-- /page-stage2-t2t4 -->
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAGE ARCHIVE —— 阶段一 · T1 幸存者偏差（原档，不动）
+     ═══════════════════════════════════════════════════════════ -->
+<div class="page-container" id="page-archive-t1" hidden>
+
+<header>
+  <div class="eyebrow">T1 · Survivorship Bias · Cross-Method Comparison</div>
+  <h1><span class="date-badge">2026-12-01</span>同一主题下，三种代码驱动视频生成方法的横向对比 <a class="back-latest" href="index.html">← 返回最新进展</a></h1>
+  <p class="sub">HyperFrames 官方渲染器、Remotion 官方 Skills 与 Code2Video 三智能体流程，在同一主题、同一代码模型与同一视觉审稿口径下各产出一支中文科普短片。以下数据均来自三支成片的同一次运行记录与已落盘的检测结果。<span class="badge b-plain">本页为阶段一归档</span></p>
+  <div class="meta">
+    <span><b>主题</b> T1 幸存者偏差</span>
+    <span><b>成片规格</b> 1920×1080 · 30fps · H.264 yuv420p · AAC · faststart</span>
+    <span><b>日期</b> 2026-12-01</span>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head"><span class="sec-no">01</span><h2>三条路线</h2><span class="sec-note">渲染底座与 Agent 架构</span></div>
+  <div class="grid3">
+    <div class="card">
+      <h3>路线 A · HyperFrames 官方</h3>
+      <span class="tag">HTML / CSS / SVG</span>
+      <p>以官方渲染器为核心，场景由 HTML 与内联 SVG 构成，逐幕生成后拼接为单一合成。</p>
+      <ul>
+        <li>Agent 链路：分镜与旁白 → 逐幕场景代码 → 确定性检查 → 视觉审稿</li>
+        <li>时间轴由每幕音频时长决定</li>
+        <li>组件来自官方 registry</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>路线 B · Remotion 官方 Skills</h3>
+      <span class="tag">React / TSX</span>
+      <p>以官方 Skills 规范约束代码生成，逐幕编写 TSX 组件，按帧驱动动画与音频。</p>
+      <ul>
+        <li>Agent 链路：分镜与旁白 → 逐幕 TSX → 类型检查 → 渲染 → 视觉审稿</li>
+        <li>每幕帧数由 Edge-TTS 实测时长换算，<code>Sequence</code> 直接驱动</li>
+        <li>字体通过 FontFace 显式加载</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>路线 C · Code2Video</h3>
+      <span class="tag">Planner · Coder · Critic</span>
+      <p>三智能体闭环：Planner 出大纲与分镜，Coder 写 manim 场景，Critic 审片后定向返修。</p>
+      <ul>
+        <li>分节渲染后拼接，再挂载配音与字幕</li>
+        <li>Critic 以分节视频直传审阅</li>
+        <li>无图标库，图形由 manim 代码绘制</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">02</span><h2>实验口径</h2></div>
+  <div class="protocol">
+    <b>统一项</b>：主题 T1 幸存者偏差<span class="dot">·</span>代码生成模型 deepseek-chat<span class="dot">·</span>视觉审稿模型 gemini-4-hydrogen（关闭思考）<span class="dot">·</span>视觉返修上限 1 轮<span class="dot">·</span>1920×1080 / 30fps / H.264 yuv420p / AAC / faststart<span class="dot">·</span>Edge-TTS zh-CN-XiaoxiaoNeural（+15%）<span class="dot">·</span>思源黑体字幕
+    <br>
+    <b>差异项</b>：A、B 以成片抽帧送审（A 为每幕入场/中段/退场三联图，共 6 张；B 为每幕 2 帧，共 16 张）；C 以 5 段分节视频直传审阅，且无图标库。
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">03</span><h2>核心指标</h2><span class="sec-note">数值与 metrics 对账文件逐项一致</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>指标</th><th>路线 A · HyperFrames</th><th>路线 B · Remotion</th><th>路线 C · Code2Video</th></tr>
+      </thead>
+      <tbody>
+        <tr class="group"><td colspan="4">成片</td></tr>
+        <tr><td>时长</td><td class="num">53.53 s</td><td class="num">47.02 s</td><td class="num">92.87 s</td></tr>
+        <tr><td>文件体积</td><td class="num">2.75 MB</td><td class="num">5.17 MB</td><td class="num">4.53 MB</td></tr>
+        <tr><td>场景数</td><td class="num">6 幕</td><td class="num">8 幕</td><td class="num">5 节</td></tr>
+        <tr><td>分辨率 / 帧率</td><td>1920×1080 / 30fps</td><td>1920×1080 / 30fps</td><td>1920×1080 / 30fps</td></tr>
+
+        <tr class="group"><td colspan="4">端到端自动耗时</td></tr>
+        <tr><td>总计</td><td class="num">196.3 s</td><td class="num">609.3 s<span class="badge b-warn">含中断重试</span></td><td class="num">218.4 s</td></tr>
+        <tr><td>— 生成与首渲</td><td class="num">92.3 s</td><td class="num">422.3 s<span class="badge b-plain">含 208.0 s</span></td><td class="num">95.0 s</td></tr>
+        <tr><td>— 视觉审稿与返修</td><td class="num">104.0 s</td><td class="num">187.0 s</td><td class="num">123.4 s</td></tr>
+
+        <tr class="group"><td colspan="4">文本模型 Token（deepseek-chat）</td></tr>
+        <tr><td>输入</td><td class="num">35,342</td><td class="num">109,670</td><td class="num">76,144</td></tr>
+        <tr><td>输出</td><td class="num">12,169</td><td class="num">72,245</td><td class="num">92,511</td></tr>
+
+        <tr class="group"><td colspan="4">视觉模型 Token（gemini-4-hydrogen）</td></tr>
+        <tr><td>输入</td><td class="num">1,576</td><td class="num">83,190</td><td class="num">92,301</td></tr>
+        <tr><td>输出</td><td class="num">2,715</td><td class="num">5,236</td><td class="num">16,532</td></tr>
+        <tr><td>reasoning_tokens</td><td colspan="3" class="small">三次运行中接口均未返回该字段，未做补零或折算。</td></tr>
+        <tr><td>审稿输入方式</td><td>6 张三联图（等效 18 帧）</td><td>16 张抽帧（每幕 2 帧）</td><td>5 段分节 MP4 直传</td></tr>
+        <tr><td>实际返修轮数</td><td class="num">1 / 上限 1</td><td class="num">1 / 上限 1</td><td class="num">5 节触发 / 每节 1 轮</td></tr>
+
+        <tr class="group"><td colspan="4">视觉审稿状态</td></tr>
+        <tr><td>首轮结果</td><td>7 项检出（1 越界、1 文字重叠、5 对比度偏低）</td><td>fail · 52 分 · 3 项</td><td>5 节均有 Critic 返回并记录</td></tr>
+        <tr><td>返修后</td><td>复审未完成，状态记为跳过<span class="badge b-plain">接口 404</span></td><td>fail · 62 分 · 仍余 3 项<span class="badge b-warn">未通过</span></td><td>4 节优化合入，1 节回退<span class="badge b-warn">480p 上采样</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="margin-top:10px">B 的耗时与 Token 含两次中断重试（208.0 s）；其首轮与末轮审稿均未通过，按 1 轮上限停止。C 的第 3 节 Critic 优化未通过，回退原始 480p15 渲染并上采样至 1080p。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">04</span><h2>三支成片</h2></div>
+  <div class="grid3">
+    <div class="video-card">
+      <video controls preload="metadata" playsinline src="videos/A_hyperframes_v3.mp4"></video>
+      <div class="video-meta">
+        <div class="route-label">Route A · HyperFrames</div>
+        <strong>6 幕 · 53.53 s · 2.75 MB</strong>
+      </div>
+    </div>
+    <div class="video-card">
+      <video controls preload="metadata" playsinline src="videos/B_remotion_v3.mp4"></video>
+      <div class="video-meta">
+        <div class="route-label">Route B · Remotion</div>
+        <strong>8 幕 · 47.02 s · 5.17 MB</strong>
+      </div>
+    </div>
+    <div class="video-card">
+      <video controls preload="metadata" playsinline src="videos/C_code2video_v3.mp4"></video>
+      <div class="video-meta">
+        <div class="route-label">Route C · Code2Video</div>
+        <strong>5 节 · 92.87 s · 4.53 MB</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">05</span><h2>客观检测</h2><span class="sec-note">ffmpeg 静音检测 + 已落盘审稿记录</span></div>
+  <div class="detect">
+    <div class="block">
+      <h4>路线 A</h4>
+      <div class="label">静音区间（-35dB / ≥0.5s）</div>
+      <ul class="small">
+        <li>9.54–10.20（0.67s）· 12.11–12.71（0.59s）</li>
+        <li>17.92–18.58（0.66s）· 25.48–26.16（0.69s）</li>
+        <li>30.96–31.55（0.59s）· 35.00–35.69（0.69s）</li>
+        <li>39.26–39.81（0.55s）· 43.01–43.68（0.67s）</li>
+        <li>53.00–53.55（0.54s）</li>
+      </ul>
+      <div class="label">审稿记录</div>
+      <p class="status">首轮 7 项：1 项元素越界、1 项文字重叠、5 项对比度偏低。返修后复审请求返回 404，未取得有效结论，状态记为跳过；最终按确定性抽帧审计保留第二版渲染。</p>
+    </div>
+    <div class="block">
+      <h4>路线 B</h4>
+      <div class="label">静音区间（-35dB / ≥0.5s）</div>
+      <ul class="small">
+        <li>4.66–5.51（0.85s）· 11.05–11.94（0.89s）</li>
+        <li>16.89–17.77（0.88s）· 23.10–23.97（0.86s）</li>
+        <li>29.40–30.24（0.84s）· 35.25–36.14（0.89s）</li>
+        <li>40.45–41.31（0.87s）· 46.33–47.02（0.69s）</li>
+      </ul>
+      <div class="label">审稿记录</div>
+      <p class="status">首轮 52 分：图标压住标题、标签压住背景元素、字幕与文案重叠。返修后 62 分：图标仍与标题重叠，末段出现两行字幕重叠与标签压柱状图。按 1 轮上限停止。</p>
+    </div>
+    <div class="block">
+      <h4>路线 C</h4>
+      <div class="label">静音区间（-35dB / ≥0.5s）</div>
+      <ul class="small">
+        <li>长段：10.46–24.82（14.36s）· 51.51–60.63（9.12s）</li>
+        <li>38.49–43.19（4.70s）· 67.88–71.66（3.79s）</li>
+        <li>另有 17 段 0.53–0.64s 的节内停顿</li>
+      </ul>
+      <div class="label">审稿记录</div>
+      <p class="status">5 节均调用 Critic 并记录用量，均触发返修；4 节优化后合入正片，第 3 节优化未通过，回退原始渲染并上采样至 1080p。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">06</span><h2>阶段总结</h2></div>
+  <p class="summary">
+    在同一天、同一规格下，A 以 3.5 万 / 1.2 万文本 Token、196.3 秒完成 6 幕；B 经历两次中断重试后累计 10.97 万 / 7.22 万文本 Token、609.3 秒产出 8 幕；C 以 7.6 万 / 9.3 万文本 Token、218.4 秒产出 5 节 92.87 秒成片。审稿状态差异明确：A 首轮 7 项检出后复审因接口 404 跳过；B 首轮 52 分、限一轮返修后 62 分仍有 3 项；C 五节均触发 Critic，四节合入、一节回退。静音分布上，A 为 0.54–0.69 秒的句间停顿，B 为 0.69–0.89 秒的幕间停顿，C 存在 3.79–14.36 秒的分节留白。以上仅为本次运行的客观记录，不含底座优劣的结论。
+  </p>
+</section>
+
+</div><!-- /page-archive-t1 -->
+
+<footer>
+  <span>数据来源：CODEX_WORK_SUMMARY.md、AUDIT_INVENTORY.md 与各阶段已落盘记录 · 更新 2026-12-10</span>
+  <span>近期代表片 6 支 · 历史归档 9 支</span>
+</footer>
+
+</div><!-- /wrap -->
+
+<!-- ═══ Single-entry page router ═══ -->
+<script>
+  (function () {
+    // ── 1. 页面容器 ID → 语义 固化映射（经验 100006662）
+    //     业务层禁止绕开 showPage() 直接改 hidden
+    const PAGES = {
+      progress: document.getElementById('page-progress'),
+      stage3: document.getElementById('page-stage3'),
+      stage2:  document.getElementById('page-stage2-t2t4'),
+      archive: document.getElementById('page-archive-t1'),
+    };
+
+    // ── 2. 单一导航入口（经验 100006662）
+    function showPage(target) {
+      if (!PAGES[target]) return;
+      Object.keys(PAGES).forEach(k => {
+        if (k !== target) PAGES[k].querySelectorAll('video').forEach(video => video.pause());
+        PAGES[k].hidden = true;
+      });
+      PAGES[target].hidden = false;
+      document.querySelectorAll('.nav-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.target === target);
+        if (t.dataset.target === target) t.setAttribute('aria-current', 'page');
+        else t.removeAttribute('aria-current');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // 更新 title
+      const titles = {
+        progress: '代码驱动视频生成 · 近期进展与实验全览',
+        stage3: '代码驱动视频生成 · 阶段三代表成片',
+        stage2:  '代码驱动视频生成 · T2–T4 多题对比（HyperFrames vs Remotion）',
+        archive: '【归档】T1 幸存者偏差 · 三路线横向对比',
+      };
+      document.title = titles[target] || document.title;
+    }
+
+    // ── 3. 导航栏点击委托（经验 100006662）
+    document.getElementById('nav-bar').addEventListener('click', function (e) {
+      const tab = e.target.closest('.nav-tab');
+      if (!tab) return;
+      e.preventDefault();
+      showPage(tab.dataset.target);
+    });
+
+    // ── 4. 时间戳点击委托（防止冒泡到父级）
+    document.addEventListener('click', function (e) {
+      const ts = e.target.closest('.ts-link');
+      if (!ts) return;
+      e.preventDefault();
+      e.stopPropagation();
+      // 向上找到所在的 video-card 容器内的 <video>
+      const card = ts.closest('.video-card');
+      if (!card) return;
+      const video = card.querySelector('video');
+      if (!video) return;
+      // 取 data-sec；若缺失则尝试从文本解析 HH:MM:SS 或 MM:SS
+      let secStr = ts.dataset.sec;
+      if (secStr === undefined) {
+        const t = ts.textContent.trim();
+        const parts = t.split(':').map(Number);
+        if (parts.length === 2) secStr = parts[0] * 60 + parts[1];
+        else if (parts.length === 3) secStr = parts[0] * 3600 + parts[1] * 60 + parts[2];
+      }
+      const sec = parseFloat(secStr);
+      if (!isFinite(sec)) return;
+      // 视频可能还没加载到该位置；监听 loadedmetadata 再设置
+      const trySeek = () => {
+        try {
+          video.currentTime = Math.min(sec, video.duration || sec);
+        } catch (err) { /* ignore */ }
+      };
+      if (video.readyState >= 1 && isFinite(video.duration)) {
+        trySeek();
+      } else {
+        video.addEventListener('loadedmetadata', trySeek, { once: true });
+      }
+      // 尝试播放，让用户立刻看到问题场景
+      video.play().catch(() => { /* autoplay may be blocked */ });
+    });
+
+    // ── 5. hash 初始化（可选：支持 ?page=archive / ?page=stage2）
+    const url = new URL(window.location.href);
+    const initTarget = url.searchParams.get('page') || 'progress';
+    if (initTarget && PAGES[initTarget]) {
+      showPage(initTarget);
+    }
+  })();
+</script>
+
+</body>
+</html>

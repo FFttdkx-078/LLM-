@@ -340,6 +340,23 @@ def build_pilot(key: str, pilot: Path) -> dict:
             "pairwise": jload(pilot / "pairwise_metrics.json") if (pilot / "pairwise_metrics.json").exists() else None}
 
 
+def write_pages_manifest() -> Path:
+    """全站页面版本清单：按核实后的实际更新时间（Git 提交记录）由新到旧倒序。
+    新增页面条目时在此登记日期即可，清单与导航下拉自动按日期倒序更新。"""
+    pages = [
+        {"date": "2026-12-21", "title": "研究总计划与当前进展", "url": "index.html"},
+        {"date": "2026-12-10", "title": "近期进展与实验全览", "url": "progress.html?page=progress"},
+        {"date": "2026-12-10", "title": "阶段三 · 代表成片", "url": "progress.html?page=stage3"},
+        {"date": "2026-12-02", "title": "阶段二 · T2–T4 多题对比", "url": "progress.html?page=stage2"},
+        {"date": "2026-12-01", "title": "阶段一 · T1 幸存者偏差", "url": "progress.html?page=archive"},
+    ]
+    pages.sort(key=lambda p: p["date"], reverse=True)
+    out = REPO / "assets" / "pages.json"
+    out.write_text(json.dumps({"latest": pages[0], "pages": pages}, ensure_ascii=False, indent=1),
+                   encoding="utf-8")
+    return out
+
+
 def main():
     frozen = []
     for key, sp in FROZEN_RUNS.items():
@@ -370,6 +387,7 @@ def main():
         "efficiency_aggregate": efficiency_aggregate(),
         "diagnosis": diagnosis_table(),
     }
+    write_pages_manifest()
     OUT.write_text("window.QWEN_STAGE_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n",
                    encoding="utf-8")
     print(f"written {OUT} ({OUT.stat().st_size/1024:.1f} KB)")

@@ -1,5 +1,5 @@
 window.QWEN_STAGE_DATA = {
- "generated_at": "2026-12-21 11:01:58",
+ "generated_at": "2026-12-21 11:23:14",
  "exp_root": "/Users/sunyifei/Documents/Codex/2026-11-30/llm-agent-skill-4-2-3/work/qwen_exp",
  "models": {
   "gen": "qwen4-35b-a3b",
