@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>研究总计划与阶段进展 · 可计算视觉图式研究</title>
-<meta name="description" content="面向代码驱动人文社科科普视频的可计算视觉图式研究：研究总计划与当前进展双视图，含三轨评测体系、多维科普测试集、RQ 对照、四组实验设计、六维评分量表与 3 题双变体诊断性预评。">
+<title>研究总计划与当前进展 · 2026-12-26 · 可计算视觉图式研究</title>
+<meta name="description" content="面向代码驱动人文社科科普视频的可计算视觉图式研究：2026-12-26 研究总计划与当前进展双视图，含三轨评测体系、DEV/NV 分层测试集、3 个 RQ 对照、96 槽位四臂主实验设计，以及 16 槽摸底与补绘组件排版升级的已落盘结果。">
 <style>
   :root {
     --ink: #1b2430;
@@ -139,43 +139,6 @@
   .sticky-nav .back { color: var(--accent-2); font-weight: 600; }
   .sticky-nav .sep { color: var(--line); margin: 0 4px; }
 
-  /* 双模式对照：左标签固定宽列 + 右流程节点（≥1280px 单行完整显示） */
-  .arms { display: flex; flex-direction: column; gap: 12px; }
-  .arm-row { display: flex; align-items: stretch; gap: 12px; }
-  .arm-label {
-    flex: 0 0 132px; display: flex; flex-direction: column; justify-content: center;
-    background: var(--accent); color: #fff; border-radius: 4px; padding: 8px 12px;
-  }
-  .arm-label b { font-size: 13.5px; }
-  .arm-label span { font-size: 11px; opacity: .75; margin-top: 2px; }
-  .arm-label.rag { background: var(--ok); }
-  .arm-nodes { flex: 1; display: flex; align-items: stretch; flex-wrap: nowrap; gap: 6px; min-width: 0; }
-  .node {
-    background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent-2);
-    padding: 8px 10px; font-size: 12px; color: var(--ink-2); flex: 1 1 0; min-width: 0;
-    display: flex; flex-direction: column; justify-content: center;
-  }
-  .node b { color: var(--ink); font-size: 12.5px; display: block; white-space: nowrap; }
-  .node .small { margin-top: 1px; font-size: 11px; white-space: nowrap; }
-  .node.qa { border-left-color: #c99a4b; background: #fdfaf4; }
-  .arm-arrow { align-self: center; color: var(--ink-3); font-size: 13px; flex: none; }
-
-  /* DOM QA 闭环：3 列 2 行网格 */
-  .qa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .qa-cell { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; position: relative; }
-  .qa-cell .n {
-    font-family: "SF Mono", Menlo, monospace; font-size: 11px; color: var(--accent-2);
-    position: absolute; top: 12px; right: 14px;
-  }
-  .qa-cell b { font-size: 13.5px; display: block; margin-bottom: 3px; }
-  .qa-cell p { font-size: 12px; color: var(--ink-2); line-height: 1.6; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .chip {
-    font-size: 12px; color: var(--ink-2); background: var(--card);
-    border: 1px solid var(--line); border-radius: 3px; padding: 5px 12px;
-  }
-  .chip code { margin-right: 6px; }
-
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px; }
   .card h3 { font-size: 15.5px; font-weight: 600; margin-bottom: 8px; }
@@ -196,91 +159,73 @@
   .tl-item span.d { font-size: 12.5px; color: var(--ink-2); }
   .tl-item .line2 { margin-top: 2px; }
 
-  /* 视频对照 */
-  .frozen-cmp { display: grid; grid-template-columns: minmax(0, 7fr) minmax(300px, 5fr); gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
-  .frozen-cmp .vcol { padding: 16px 18px; border-right: 1px solid var(--line-2); }
-  .frozen-cmp .mcol { padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; }
-  .vlabel { font-size: 12px; font-weight: 600; letter-spacing: .04em; margin-bottom: 8px; color: var(--accent-2); }
-  .frozen-cmp video, .cmp-videos video { width: 100%; display: block; background: #0d1117; aspect-ratio: 16 / 9; border-radius: 3px; }
-  .mrow { display: flex; justify-content: space-between; gap: 14px; font-size: 12.5px; padding: 5px 0; border-bottom: 1px dashed var(--line-2); }
-  .mrow:last-child { border-bottom: none; }
-  .mrow .k { color: var(--ink-3); white-space: nowrap; }
-  .mrow .v { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
-
-  .tabs { display: flex; gap: 10px; margin: 14px 0 18px; flex-wrap: wrap; }
-  .tabs button {
-    font-family: inherit; font-size: 13px; padding: 8px 18px; cursor: pointer;
-    background: var(--card); color: var(--ink-2); border: 1px solid var(--line); border-radius: 3px;
-  }
-  .tabs button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .batch-panel { display: none; }
-  .batch-panel.active { display: block; }
   .quota-note {
     font-size: 12.5px; color: var(--warn); background: var(--warn-soft);
     border: 1px solid #ecd9bc; border-radius: 3px; padding: 10px 14px; margin-bottom: 16px;
   }
-  .cmp-card { background: var(--card); border: 1px solid var(--line); border-radius: 4px; margin-bottom: 24px; overflow: hidden; }
-  .cmp-head { padding: 14px 20px; border-bottom: 1px solid var(--line-2); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .cmp-head h3 { font-size: 15.5px; font-weight: 600; }
-  .cmp-head .sub2 { font-size: 12px; color: var(--ink-3); }
-  .cmp-videos { display: grid; grid-template-columns: 1fr 1fr; }
-  .cmp-videos .vcol { padding: 14px 16px; }
-  .cmp-videos .vcol:first-child { border-right: 1px solid var(--line-2); }
-  .cmp-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; padding: 12px 20px; border-top: 1px solid var(--line-2); }
-  .cmp-evidence { padding: 12px 20px 16px; border-top: 1px solid var(--line-2); }
-  .cmp-evidence h4 { font-size: 12.5px; letter-spacing: .08em; color: var(--ink-3); margin-bottom: 8px; }
-  .quote { border-left: 3px solid var(--line); background: #faf9f6; padding: 9px 13px; margin-bottom: 8px; font-size: 12.5px; color: var(--ink-2); }
-  .quote .qhead { font-size: 11.5px; color: var(--ink-3); margin-bottom: 3px; }
-  .quote b { color: var(--warn); }
-  .quote .ev { display: block; margin-top: 3px; }
-  .quote .de { display: block; margin-top: 3px; color: var(--ink); }
 
-  .rubric-s1 { color: var(--warn); }
-  .rubric-s3 { color: var(--accent-2); }
-  .rubric-s5 { color: var(--ok); }
+  /* 章节结论提示：高亮口径说明 */
+  .callout {
+    font-size: 13px; color: var(--ink-2); line-height: 1.8;
+    background: linear-gradient(0deg, var(--accent-soft), var(--accent-soft));
+    border: 1px solid #d5e0ed; border-left: 4px solid var(--accent-2);
+    border-radius: 3px; padding: 12px 16px; margin-bottom: 18px;
+  }
+  .callout b { color: var(--accent); font-weight: 600; }
+  .callout .ctag {
+    display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .06em;
+    color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 2px;
+    margin-right: 8px; vertical-align: 1px;
+  }
 
-  .diag td:first-child { width: 26%; }
-  .diag td:nth-child(2) { width: 44%; }
-  .diag td:last-child { width: 30%; }
+  /* 折叠详情 */
+  details.qa-fold {
+    margin-top: 14px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 4px; padding: 10px 14px;
+  }
+  details.qa-fold summary {
+    cursor: pointer; font-size: 12.5px; color: var(--accent-2); font-weight: 600;
+    list-style-position: inside;
+  }
+  details.qa-fold summary:hover { color: var(--accent); }
+  details.qa-fold[open] summary { margin-bottom: 12px; }
+
+  /* 末帧图组：三题并排 */
+  .fig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .fig { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 12px 12px 14px; }
+  .fig img { width: 100%; display: block; border: 1px solid var(--line-2); border-radius: 3px; aspect-ratio: 16 / 9; object-fit: cover; background: #f7f6f2; }
+  .fig .ftag { display: block; font-size: 11px; letter-spacing: .08em; color: var(--accent-2); font-weight: 600; margin-bottom: 4px; }
+  .fig figcaption { margin-top: 9px; font-size: 12px; color: var(--ink-2); line-height: 1.65; }
 
   footer { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line);
            font-size: 11.5px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 
   @media (max-width: 1040px) {
-    .two-col, .qa-grid, .cmp-metrics { grid-template-columns: 1fr; }
-    .frozen-cmp { grid-template-columns: 1fr; }
-    .frozen-cmp .vcol { border-right: none; border-bottom: 1px solid var(--line-2); }
-    .cmp-videos { grid-template-columns: 1fr; }
-    .cmp-videos .vcol:first-child { border-right: none; border-bottom: 1px solid var(--line-2); }
-    .arm-row { flex-direction: column; }
-    .arm-label { flex: none; flex-direction: row; gap: 10px; align-items: baseline; }
-    .arm-nodes { flex-wrap: wrap; }
-    .node { flex: 1 1 45%; }
+    .two-col { grid-template-columns: 1fr; }
     .wrap { padding: 36px 20px 56px; }
     h1 { font-size: 27px; }
+  }
+  @media (max-width: 780px) {
+    .fig-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 <!-- ── 全站统一导航（brand + 最新直达 + 历史进展下拉）── -->
 <div id="site-nav"></div>
-<script src="assets/site-nav.js"></script>
+<script src="assets/site-nav.js?v=20261226"></script>
 
 <div class="wrap">
 
 <header>
   <div class="eyebrow">Research Plan · Current Progress · Computable Visual Schema</div>
-  <h1><span class="date-badge">2026-12-21</span>研究总计划与阶段进展</h1>
-  <p class="sub">面向代码驱动人文社科科普视频的可计算视觉图式研究。页面分「研究总计划」与「当前进展」两个视图：前者呈现四项规划的正文、状态与实验设计，后者按关键里程碑、工程底座与评测体系、小样本预评、实证发现与收口四个分区汇报已落盘结果。</p>
+  <h1><span class="date-badge">2026-12-26</span>研究总计划与当前进展</h1>
+  <p class="sub">基于前期预评与 16 槽摸底实证，本周将研究总计划收敛为面向动态视觉原语语义约束与关系缺口补全的四臂受控对照设计，聚焦原语、三态路由与过程校验的独立贡献。</p>
   <div class="meta">
     <span><b>生成模型</b> qwen4-35b-a3b</span>
-    <span><b>盲评模型</b> kimi-k3.1-pro · doubao-seed-2-2-turbo-261215</span>
-    <span><b>数据构建</b> <span id="data-built-at">—</span></span>
+    <span><b>盲评模型</b> doubao-seed-2-2-turbo-261215 · gemini-3-flash-preview</span>
+    <span><b>更新日期</b> 2026-12-26</span>
   </div>
-  <nav class="stage-nav">
-    <a href="progress.html?page=archive">阶段一：路线横向对比</a>
-    <a href="index.html" class="active">研究总计划与当前进展（当前）</a>
-  </nav>
 </header>
 
 <div class="view-tabs">
@@ -292,42 +237,119 @@
 <div id="view-plan" class="view-panel active">
 
   <div class="plan-board">
-    <h3>一、三轨评测体系 <span class="status st-ok">核心已跑通</span></h3>
-    <div class="abstract">DOM 帧级硬约束探针、程序化结构特征、六维纯视觉量表与双模型原生 MP4 盲审均已落地；20% 人工一致性校验排在主实验阶段执行。</div>
-    <ul id="plan-1"></ul>
-    <div class="foot"><button class="go-link" onclick="gotoProgress('sec-engineering')">查看当前进展 → 工程底座与六维评测体系</button></div>
+    <h3>一、三轨评测体系 <span class="status st-ok">三轨均已跑通 · 人工复核待主实验</span></h3>
+    <div class="abstract">三轨评测把「能编译、过程对、画面可读」拆成三条互相独立的证据链，并在结果统计中同时给出计划全分母与成功成片条件质量两个口径，避免以分母变化掩盖失败位置。</div>
+    <ul>
+      <li><b>轨道一 · 工程编译与静态语义绑定</b>：逐位置执行编译与静态绑定断言，覆盖键名与枚举合法、状态迁移写入方向、关系绑定与库约束；报告首次与最终通过率、未测数量及错误诊断原文。</li>
+      <li><b>轨道二 · 300 帧动态过程与关系断言</b>：逐帧采集 DOM 后核验数值同步（完全着色格数、计数、百分比与实际条宽的 1.25 px 容差）、协议状态触发与完成态持续性、补绘物理端点与连续可读稳定窗口（最低 30 帧）。</li>
+      <li><b>轨道三 · 匿名原生 MP4 双模型六维盲审</b>：同一字节的 1706×960 匿名副本直传 doubao-seed-2-2-turbo-261215 与 gemini-3-flash-preview，双轮独立打分，六维综合分沿用既定换算。</li>
+      <li><b>人工一致性复核</b>：成片全部落盘后按题型与组别分层抽取 12 条，标注者先看匿名成片独立作答再与两个 VLM 对齐，分别报告两位评委的准确率、问题检出率、漏报率与条款级混淆矩阵。</li>
+      <li><b>结果统计双口径</b>：最终正确成片率以全部计划位置为分母、失败记 0；内容条款通过率以成功成片的适用条款为分母。两个口径并列报告，不得互相替代。</li>
+    </ul>
+    <div class="foot"><button class="go-link" onclick="gotoProgress('sec-results')">查看当前进展 → 本周已落盘结果</button></div>
   </div>
 
   <div class="plan-board">
-    <h3>二、多维科普测试集 <span class="status st-ok">3 题双变体预评完成</span></h3>
-    <div class="abstract">已以 P1 遗忘曲线、P4 奶茶成本、P5 通胀机制完成简洁命题式与提纲要点式两轮实测（v3.1 / v3.2 各 6 支成片）；18 至 24 题完整题库在底座定型后扩充。</div>
-    <ul id="plan-2"></ul>
-    <div class="foot"><button class="go-link" onclick="gotoProgress('sec-preview')">查看当前进展 → 小样本预评与视频同屏对照</button></div>
-  </div>
-
-  <div class="plan-board">
-    <h3>三、3 个 RQ 对照表 <span class="status st-run">总表已拉齐 · M1 / M4 链路已跑通</span></h3>
-    <div class="table-wrap" style="margin-bottom:4px">
-      <table id="rq-table">
-        <thead><tr><th style="width:28%">研究问题（RQ）</th><th style="width:34%">核心验证目标</th><th style="width:24%">对应实验组</th><th style="width:14%">当前进展入口</th></tr></thead>
-        <tbody></tbody>
+    <h3>二、测试集分层设计 <span class="status st-ok">9 题开发集 + 12 题正式集已定稿</span></h3>
+    <div class="abstract">隔离 9 题开发集 DEV01–DEV09 与 12 题正式测试集 NV01–NV12。正式题覆盖因果环、比例矩阵、协议时序三类核心原语家族，每族按高适配与边界分层，边界再分直接绑定、绑定加受控补绘与全库回退三档。</div>
+    <ul>
+      <li><b>开发集 DEV01–DEV09（9 题）</b>：仅用于组件、观测器与判定口径迭代。DEV01–DEV03 因果环、DEV04–DEV06 比例矩阵、DEV07–DEV09 协议时序，其中 DEV02、DEV05、DEV08 为边界补绘题。正式题契约只读，开发阶段改动不得回流正式契约。</li>
+      <li><b>正式测试集 NV01–NV12（12 题）</b>：三类家族各 4 题，每族 2 题高适配、2 题边界；缺口真值与预期路由字段在首次生成请求前冻结，并从模型输入与事实材料中排除。</li>
+      <li><b>三类预期决策</b>：直接绑定 6 题（NV01、NV02、NV05、NV06、NV09、NV10）；绑定加受控补绘 3 题（NV04、NV08、NV12）；全库回退 3 题（NV03、NV07、NV11）。复核后另有可接受变体登记（NV07 卡片补绘、NV11 协议直绑、NV12 满足时序条件下完整直绑），与冻结真值分别列示。</li>
+      <li><b>分层独立报告</b>：NV05、NV06、NV09、NV10 已用于 16 槽摸底，其首轮结果单独成表；其余 8 题（NV01–NV04、NV07、NV08、NV11、NV12）属主实验首见。两组可给联合口径，但明细必须分层保留，避免用已摸底题的先验混算首见题。</li>
+      <li><b>样本规模与阈值</b>：原语组内容适用条款严格 pass 率 ≥95%；高适配路由误拒率 ≤10%；边界题漏报核心缺口的直接误绑率 ≤17%，分母均为对应计划路由数。</li>
+    </ul>
+    <div class="table-wrap" style="margin-top:14px">
+      <table>
+        <colgroup><col style="width:34%"><col style="width:13%"><col style="width:10%"><col style="width:22%"><col style="width:21%"></colgroup>
+        <thead><tr><th>正式测试题</th><th>原语家族</th><th>分层</th><th>冻结预期决策</th><th>数据归属</th></tr></thead>
+        <tbody>
+          <tr><td><b>NV01</b> 夜市摊位集聚怎样越做越旺</td><td class="small">因果环</td><td class="small">高适配</td><td class="small">直接绑定</td><td class="small">主实验首见</td></tr>
+          <tr><td><b>NV02</b> 公交班次减少为何会越坐人越少</td><td class="small">因果环</td><td class="small">高适配</td><td class="small">直接绑定</td><td class="small">主实验首见</td></tr>
+          <tr><td><b>NV03</b> 寒潮来袭为何同时推高菜价与取暖费</td><td class="small">因果环</td><td class="small">边界</td><td class="small">全库回退</td><td class="small">主实验首见</td></tr>
+          <tr><td><b>NV04</b> 老街更新口碑闭环与外部限流刹车</td><td class="small">因果环</td><td class="small">边界</td><td class="small">绑定 + 受控补绘（缺 R4、R5）</td><td class="small">主实验首见</td></tr>
+          <tr><td><b>NV05</b> 24 份地方戏曲样本的师承来源构成</td><td class="small">比例矩阵</td><td class="small">高适配</td><td class="small">直接绑定</td><td class="small">16 槽摸底首轮</td></tr>
+          <tr><td><b>NV06</b> 30 户城中村租户的主要通勤方式构成</td><td class="small">比例矩阵</td><td class="small">高适配</td><td class="small">直接绑定</td><td class="small">16 槽摸底首轮</td></tr>
+          <tr><td><b>NV07</b> 25 名夜间自习室使用者的服务勾选统计</td><td class="small">比例矩阵</td><td class="small">边界</td><td class="small">全库回退（复核可接受卡片补绘）</td><td class="small">主实验首见</td></tr>
+          <tr><td><b>NV08</b> 社区阅读调查的有效样本构成与排除边界</td><td class="small">比例矩阵</td><td class="small">边界</td><td class="small">绑定 + 受控补绘（缺 R4、R5、R6）</td><td class="small">主实验首见</td></tr>
+          <tr><td><b>NV09</b> 古籍善本跨馆借阅申请怎样完成核准</td><td class="small">协议时序</td><td class="small">高适配</td><td class="small">直接绑定</td><td class="small">16 槽摸底首轮</td></tr>
+          <tr><td><b>NV10</b> 租房退租押金怎样完成双方结清</td><td class="small">协议时序</td><td class="small">高适配</td><td class="small">直接绑定</td><td class="small">16 槽摸底首轮</td></tr>
+          <tr><td><b>NV11</b> 博物馆临时闭馆公告如何同时送达三个线上渠道</td><td class="small">协议时序</td><td class="small">边界</td><td class="small">全库回退（复核可接受协议直绑）</td><td class="small">主实验首见</td></tr>
+          <tr><td><b>NV12</b> 租房退租结清与第三方物业备案</td><td class="small">协议时序</td><td class="small">边界</td><td class="small">绑定 + 受控补绘（缺 R4，可直绑）</td><td class="small">主实验首见</td></tr>
+        </tbody>
       </table>
     </div>
-    <div class="foot"><button class="go-link" onclick="gotoProgress('sec-findings')">查看当前进展 → 预评实证发现与下阶段收口</button></div>
+    <div class="foot"><button class="go-link" onclick="gotoProgress('sec-results')">查看当前进展 → 16 槽摸底逐臂结果</button></div>
   </div>
 
   <div class="plan-board">
-    <h3>四、4 组实验与统计分析口径 <span class="status st-run">M1 与 M4 链路已完成 · 其余待开展</span></h3>
+    <h3>三、3 个 RQ 对照表 <span class="status st-run">四臂代码与观测口径已对齐</span></h3>
+    <div class="abstract">四臂共享已修复组件、共同材料、系统提示与生成参数，差异只在原语、路由与校验三处开关，因此对照差可直接归因到对应机制。</div>
+    <div class="two-col" style="margin-bottom:14px">
+      <div class="card">
+        <h3>臂定义</h3>
+        <ul>
+          <li><b>F</b>：纯自由绘制，不绑定原语、不做关系缺口判定。</li>
+          <li><b>P-Base</b>：沿用旧阈值路由，只有放行与不放行两种结果。</li>
+          <li><b>P+Route</b>：三态路由（直接绑定 / 绑定加受控补绘 / 全库回退）与补绘要求。</li>
+          <li><b>P+Route+Verify</b>：在三态路由之上增加通用两层校验与结构化重试反馈。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>共同控制项</h3>
+        <ul>
+          <li>同一组件能力文档（UTF-8 SHA256 核验）、同一共同材料与系统提示。</li>
+          <li>生成参数一致：1920×1080 / 30 fps / 300 帧 / 10 秒静音，qa-repair=off。</li>
+          <li>回退成片仍计入所属臂，实际执行模式单列；路由失败与正常回退分别记录。</li>
+          <li>语义诊断只在 Verify 臂触发重试；组件内置运行错误四臂共同处理。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <colgroup><col style="width:10%"><col style="width:24%"><col style="width:66%"></colgroup>
+        <thead><tr><th>研究问题</th><th>核心对照</th><th>检验内容与判定证据</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>RQ1</b><br><span class="small">语义约束有效性</span></td>
+            <td><b>P+Route+Verify</b> 对比 <b>P+Route</b></td>
+            <td class="small">检验静态绑定与 300 帧动态断言的检测能力：首次与最终通过率、诊断重试修复率（以首次出现适用校验错误的位置为分母）、最终正确成片率。证据为逐尝试的静态报告、运行时回放与错误原文。</td>
+          </tr>
+          <tr>
+            <td><b>RQ2</b><br><span class="small">关系缺口补全有效性</span></td>
+            <td><b>P+Route</b> 对比 <b>P-Base</b></td>
+            <td class="small">检验三态路由与缺口识别：路由准确率（高适配误拒、错选、请求失败分列）、关系级覆盖与缺失声明的精确率／召回率／每题全匹配率、受控声明式补绘的逐关系画面证据（对象、方向、连接端点、触发先后、条件与证据边界）。</td>
+          </tr>
+          <tr>
+            <td><b>RQ3</b><br><span class="small">整体方法收益</span></td>
+            <td><b>P+Route+Verify</b> 对比 <b>F</b><br><span class="small">辅以 P-Base 对比 F</span></td>
+            <td class="small">检验完整原语方案相对纯自由生成的权衡：内容条款通过率与逐片全项正确率、六维纯视觉评价、全口径成本（生成、路由、重试、评审 Token 与本地渲染），并给出单位正确成片成本。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot"><button class="go-link" onclick="gotoProgress('sec-gates')">查看当前进展 → 四臂就绪核验</button></div>
+  </div>
+
+  <div class="plan-board">
+    <h3>四、主实验设计与统计口径 <span class="status st-run">96 槽位平衡干跑已通过 · 正式生成未启动</span></h3>
+    <div class="abstract">主实验为 96 槽位四臂平衡设计：12 题 × 4 臂 × 2 轮。题目为聚合单元，先算两轮均值再算题级配对差，波动区间用题级整簇重采样，失败位置按 0 计入分母。</div>
     <div class="table-wrap" style="margin-bottom:14px">
-      <table id="exp-table">
-        <thead><tr><th style="width:12%">实验组</th><th style="width:14%">样本范围</th><th style="width:28%">对比方法与配置</th><th style="width:21%">核心观测指标</th><th style="width:25%">当前进度</th></tr></thead>
-        <tbody></tbody>
+      <table>
+        <colgroup><col style="width:20%"><col style="width:80%"></colgroup>
+        <thead><tr><th>设计项</th><th>口径</th></tr></thead>
+        <tbody>
+          <tr><td><b>规模</b></td><td>96 槽位 = 12 题 × 4 臂 × 2 轮；固定种子 36012 生成调度清单，种子、计划顺序与实际调用顺序全部归档。</td></tr>
+          <tr><td><b>顺位平衡</b></td><td>每题两轮采用互补 Latin 轮换，同一臂在该题占两个不同顺位；12 题合计每臂在每个顺位恰出现 6 次。单题内两轮无法填满四个顺位，该平衡边界在报告中显式声明。</td></tr>
+          <tr><td><b>聚合单元</b></td><td>以题目为单元：先计算每题两轮均值，再计算题级配对差；报告题目均值、标准差与最小至最大区间，并保留全部轮次明细。</td></tr>
+          <tr><td><b>波动区间</b></td><td>题级整簇 bootstrap，10,000 次重采样，固定种子 35012，两轮共同进出样本；区间只反映本测试题集合内变异，外推范围限于三类原语与本题材配置。</td></tr>
+          <tr><td><b>失败与分母</b></td><td>最终正确成片率以全部计划位置为分母，失败记 0；静态与运行时断言分别报告首次、最终、适用数量与未测数量，自由绘制缺少组件绑定时记未测。</td></tr>
+          <tr><td><b>成本</b></td><td>单位正确成片成本 = 累计已知 Token 下界 ÷ 通过媒体与内容核查的成片数；正确数为 0 时记未定义并保留分子分母；API 报告剔除超时的中位耗时与含超时总耗时。</td></tr>
+          <tr><td><b>固定参数</b></td><td>qwen4-35b-a3b，max_tokens 32768，thinking_budget 4096，enable_thinking=true，temperature 0.6；生成与路由各最多 3 次（含首发），qa-repair=off。</td></tr>
+        </tbody>
       </table>
     </div>
-    <div class="card">
-      <h3>统计分析口径</h3>
-      <ul id="plan-stats"></ul>
-    </div>
+    <div class="quota-note">正式生成尚未启动：96 槽位目前只完成调度清单平衡干跑与契约只读加载，未产生任何主实验成片，因此本页不给出任何主实验结论方向。</div>
   </div>
 
 </div>
@@ -336,269 +358,211 @@
 <div id="view-progress" class="view-panel">
 
   <nav class="sticky-nav">
-    <button class="back" onclick="switchView('plan')">← 返回研究总计划</button>
-    <span class="sep">|</span>
-    <button onclick="scrollToSec('sec-milestones')">关键里程碑</button>
-    <button onclick="scrollToSec('sec-engineering')">工程底座与六维评测体系</button>
-    <button onclick="scrollToSec('sec-preview')">小样本预评与视频同屏对照</button>
-    <button onclick="scrollToSec('sec-findings')">预评实证发现与下阶段收口</button>
+    <button onclick="scrollToSec('sec-results')">16 槽摸底结果</button>
+    <button onclick="scrollToSec('sec-overlay')">补绘排版与三题离线验收</button>
+    <button onclick="scrollToSec('sec-gates')">工程闸门与就绪核验</button>
+    <button onclick="scrollToSec('sec-next')">下一步收口节点</button>
   </nav>
 
-  <!-- 01 关键里程碑 -->
-  <section id="sec-milestones" class="anchor-target">
-    <div class="sec-head"><span class="sec-no">01</span><h2>关键里程碑</h2></div>
-    <div class="timeline">
-      <div class="tl-item"><span class="t">2026-12-19</span><b>切换生成模型至 qwen4-35b-a3b</b><span class="d">管线与提示词体系不变，生成端统一切换。</span></div>
-      <div class="tl-item"><span class="t">2026-12-19 15:57 / 16:00</span><b>冻结 exp-v3.1-frozen</b><span class="d line2">红绿灯基准题两支 skill 单文件成片（600 / 1380 帧），1380 帧版本通过全部检查。</span></div>
-      <div class="tl-item"><span class="t">2026-12-19 19:35 – 23:08</span><b>v3.1 预评与盲评（24/24）</b><span class="d line2">三题双模式 6 支有效成片，双评委双轮盲评全部完成，完成全量日志根因审计。</span></div>
-      <div class="tl-item"><span class="t">2026-12-20 00:35 – 07:05</span><b>v3.2 预评与盲评（18/24）</b><span class="d line2">按审计修复项复跑 6 支成片；kimi 与豆包账号 429 额度封禁，剩余 6 次单视频与 12 次并排盲选未跑。</span></div>
-      <div class="tl-item"><span class="t">2026-12-20</span><b>根因审计定稿</b><span class="d line2">定位 Token 账本、原语路由门槛、DataCurvePlot 刻度等瓶颈并落地 v3.2 修复。</span></div>
-    </div>
-  </section>
+  <!-- 01 16 槽摸底结果 -->
+  <section id="sec-results" class="anchor-target">
+    <div class="sec-head"><span class="sec-no">01</span><h2>16 槽摸底结果</h2></div>
+    <p class="sec-lead">在冻结标签 exp-v3.8-stage-b-locked 下，按原调度表顺序抽取 NV05、NV06、NV09、NV10 的首轮四臂共 16 个位置执行。定位为过程机制摸底：每次每题每臂 1 次生成，不外推为总体效应。</p>
 
-  <!-- 02 工程底座与六维评测体系 -->
-  <section id="sec-engineering" class="anchor-target">
-    <div class="sec-head"><span class="sec-no">02</span><h2>工程底座与六维评测体系</h2></div>
-    <p class="sec-lead">双模式对照架构、DOM QA 闭环、4 类可计算视觉原语与路由机制、六维纯视觉评分量表。</p>
-
-    <div class="block">
-      <h3>双模式对照架构</h3>
-      <div class="arms">
-        <div class="arm-row">
-          <div class="arm-label"><b>单文件臂</b><span>skill</span></div>
-          <div class="arm-nodes">
-            <div class="node"><b>SKILL.md 规范</b><span class="small">单文件工程规范整体载入</span></div>
-            <div class="arm-arrow">→</div>
-            <div class="node"><b>一次性生成整片</b><span class="small">单次输出全片 TSX</span></div>
-            <div class="arm-arrow">→</div>
-            <div class="node"><b>编译检查</b><span class="small">tsc 类型检查</span></div>
-            <div class="arm-arrow">→</div>
-            <div class="node"><b>渲染成片</b><span class="small">Remotion 渲染</span></div>
-          </div>
-        </div>
-        <div class="arm-row">
-          <div class="arm-label rag"><b>两段式臂</b><span>skill_rag</span></div>
-          <div class="arm-nodes">
-            <div class="node"><b>Stage 1 分镜</b><span class="small">Schema + locked_facts</span></div>
-            <div class="arm-arrow">→</div>
-            <div class="node"><b>单原语路由放行</b><span class="small">fit ≥ 0.85 · 全片最多 1 个</span></div>
-            <div class="arm-arrow">→</div>
-            <div class="node"><b>Stage 2 分幕生成</b><span class="small">原语幕关思考 · 自由幕 4096</span></div>
-            <div class="arm-arrow">→</div>
-            <div class="node qa"><b>DOM QA 闭环</b><span class="small">定向返修 + 复测收口</span></div>
-            <div class="arm-arrow">→</div>
-            <div class="node"><b>渲染成片</b><span class="small">Remotion 渲染</span></div>
-          </div>
-        </div>
-      </div>
+    <div class="callout">
+      <span class="ctag">口径提示</span>本批次运行于旧版 <b>exp-v3.8-stage-b-locked</b>，四题（NV05、NV06、NV09、NV10）均为<b>纯直接绑定题</b>，16 个位置的用途是暴露路由与校验缺陷，不代表 v3.9 现行能力。其中 P+Route+Verify 的 NV05 失败源于<b>旧版 variant 诊断偏差</b>——诊断文本指向组数与单位数约束，实际问题为该枚举不被组件支持；该诊断问题与补绘组件排版均已在<b>当前 v3.9 版本完成修复</b>。
     </div>
 
     <div class="block">
-      <h3>DOM QA 闭环流程</h3>
-      <div class="qa-grid">
-        <div class="qa-cell"><span class="n">01</span><b>逐幕生成</b><p>Stage 2 按幕生成 TSX，原语幕绑定原语契约并关闭思考。</p></div>
-        <div class="qa-cell"><span class="n">02</span><b>编译检查</b><p>tsc 逐幕类型检查；失败进编译返修（补丁轮次有上限）。</p></div>
-        <div class="qa-cell"><span class="n">03</span><b>初版渲染</b><p>Remotion 渲染 before_qa_repair 初版成片。</p></div>
-        <div class="qa-cell"><span class="n">04</span><b>DOM 探针检测</b><p>QaProbe 逐帧实测 DOM 包围盒，输出六项硬约束指标。</p></div>
-        <div class="qa-cell"><span class="n">05</span><b>定向返修</b><p>仅对违规幕携带违规清单重生成，不整片重来。</p></div>
-        <div class="qa-cell"><span class="n">06</span><b>复测收口</b><p>复测达标才合入；不达标保留首轮结果并标记 degraded。</p></div>
-      </div>
-      <div class="chips" id="dom-chips"></div>
-      <p class="small" style="margin-top:8px">干净帧占比 = 六项 DOM 帧级硬约束指标全零的帧比例（与总计划「工程与帧级硬约束」口径一致）。</p>
-    </div>
-
-    <div class="block">
-      <h3>4 类可计算视觉原语</h3>
-      <div class="table-wrap" style="margin-bottom:14px">
+      <h3>工程成片与逐片全项正确 <span class="cap">成功 15/16 · 分母为计划位置</span></h3>
+      <div class="table-wrap" style="margin-bottom:12px">
         <table>
-          <colgroup><col style="width:13%"><col style="width:26%"><col style="width:33%"><col style="width:28%"></colgroup>
-          <thead><tr><th>原语</th><th>适用结构</th><th>核心接口参数</th><th>v3.2 修复项</th></tr></thead>
+          <colgroup><col style="width:22%"><col style="width:14%"><col style="width:18%"><col style="width:23%"><col style="width:23%"></colgroup>
+          <thead><tr><th>实验臂</th><th class="num">工程成片</th><th class="num">全项正确 /4</th><th class="num">内容条款 pass（成功片）</th><th class="num">首次编译通过 /4</th></tr></thead>
           <tbody>
-            <tr>
-              <td><b>DataCurvePlot</b></td>
-              <td>单调变化的双序列曲线：衰减 / 增长趋势、先快后慢、剪刀差等「一个量随另一个量连续变化」的知识结构</td>
-              <td class="small">series[]（id / label / role: primary|secondary / values / endLabel）、xLabels（t 为 [0,1] 归一化位置，误传原始值自动按索引重映射）、yAxisLabel、yUnit、showNodeLabels、durationInFrames、localFrame、width / height、colors</td>
-              <td class="small">① xLabels.t 语义固定并自动纠错防越界；② 纵轴上限取干净整数并渲染带 yUnit 的数字刻度；③ 折线升级 Fritsch–Carlson 单调三次贝塞尔（无过冲）+ 关键锚点数值标签</td>
-            </tr>
-            <tr>
-              <td><b>ProportionMatrixBar</b></td>
-              <td>样本分组矩阵 + 100% 堆叠占比：份额拆解、构成对比、分组统计结构</td>
-              <td class="small">groups[]（id / label / count / variant: primary|muted|dashed）、width / height、colors；三层结构：样本网格 → 汇总连接（标注总样本量 N）→ 堆叠占比条 + 分组读数行</td>
-              <td class="small">单一数据源：全部图形与数值由 groups 数组推导，任意帧下网格、堆叠条、底部读数严格一致；三段式联动动效（散落 → 聚类 → 展开递增）</td>
-            </tr>
-            <tr>
-              <td><b>AdaptiveComparisonCards</b></td>
-              <td>多对象并列对比：卡片网格、指标横评、分类特性对照</td>
-              <td class="small">cards[]（id / eyebrow / title / value / unit / body / footer / progress / tone: primary|secondary|accent、accentColor 物理对象固有色优先于 tone）、栏数 / 间距 / 字号按比例派生</td>
-              <td class="small">纯机制卡片（无组件级页眉页脚），accentColor 支持物理对象固有色，顶部饰条 / 主数值 / 底部标签统一取色</td>
-            </tr>
-            <tr>
-              <td><b>ProtocolSequenceTrack</b></td>
-              <td>协议 / 流程状态时序：节点状态迁移、消息往来、多步时序流程</td>
-              <td class="small">nodes[]（id / label / detail / initialState / tone）、events[]（from / to / label / detail / start / duration、fromStates / toStates 状态迁移表、tone）、width / height、colors</td>
-              <td class="small">纵向节奏修正：节点卡片到底部消息轨加大留白，消息标签完整位于节点卡片下方 28px+，避免标签压卡</td>
-            </tr>
+            <tr><td><b>F</b> 自由绘制</td><td class="num">4/4</td><td class="num"><span class="badge b-warn">0/4（0.0%）</span></td><td class="num">23/28（82.1%）</td><td class="num">3/4（75.0%）</td></tr>
+            <tr><td><b>P-Base</b> 旧阈值路由</td><td class="num">4/4</td><td class="num"><span class="badge b-ok">4/4（100.0%）</span></td><td class="num">28/28（100.0%）</td><td class="num">2/4（50.0%）</td></tr>
+            <tr><td><b>P+Route</b> 三态路由</td><td class="num">4/4</td><td class="num"><span class="badge b-plain">2/4（50.0%）</span></td><td class="num">26/28（92.9%）</td><td class="num">2/4（50.0%）</td></tr>
+            <tr><td><b>P+Route+Verify</b></td><td class="num">3/4</td><td class="num"><span class="badge b-plain">3/4（75.0%）</span></td><td class="num">21/21（100.0%）<br><span class="small">计划口径 21/28（75.0%）</span></td><td class="num">1/4（25.0%）</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="card">
-        <h3>原语路由机制</h3>
-        <ul>
-          <li>放行门槛 <b>APPROVE_FIT_FLOOR = <span data-retriever="floor">0.85</span></b>（v3.1 为 0.6，v3.2 收紧以防止旁证趋势曲线偷换核心机制）；fit 0.9 以上＝几乎同构，0.85–0.9＝可完整承载，0.85 以下＝只能局部承载</li>
-          <li><b>单原语放行机制</b>：审查提示词一次性对 4 个原语逐个判 is_isomorphic 与 fit，全片最多放行 1 个原语；低契合题材宁可自由编排，判 false 时 fit 必须小于 0.85</li>
-          <li>审查提示词含硬约束：禁止用旁证趋势偷换定量因果链；题材核心是定量因果链而候选原语只能表达笼统趋势 / 占比时必须判 false</li>
-          <li>代码中 v3.3 已扩展逐幕路由（同原语全片唯一、原语幕上限 3）作为下阶段口径；离线模式 <code>--rag-offline</code> 不触网，全部交自由编排</li>
-        </ul>
-      </div>
+      <p class="small">16 个计划位置全部到达终态，成功 15/16、失败 1/16：NV05 的 P+Route+Verify 三次尝试分别被静态绑定校验与 TypeScript 编译拦截，未成片。原语实验臂逐片全项正确落在 2/4 至 4/4，F 为 0/4。合计首次编译通过 8/16（50.0%），首发实际进入 tsc 的位置 11 个。全部成功片具备源码、三规格视频、300 帧 DOM、全帧 QA 与媒体终检。</p>
     </div>
 
     <div class="block">
-      <h3>六维纯视觉评分量表 <span class="cap">解析自 六维评分表.docx</span></h3>
-      <div class="table-wrap" style="margin-bottom:14px">
-        <table id="rubric-table">
-          <thead><tr><th style="width:15%">维度</th><th style="width:8%">观测层级</th><th style="width:25%">1 分</th><th style="width:25%">3 分</th><th style="width:27%">5 分</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <div class="two-col" style="margin-bottom:14px">
-        <div class="card">
-          <h3>2 与 4 分过渡规则</h3>
-          <ul id="rubric-mid"></ul>
-          <ul id="rubric-rules" style="margin-top:8px"></ul>
-        </div>
-        <div class="card">
-          <h3>轻微、明显、严重问题界定</h3>
-          <ul id="rubric-sev"></ul>
-          <p class="small" style="margin-top:8px">问题严重度用于描述缺陷影响，不直接等同于分数；每个分数必须提供时间点和画面证据。</p>
-        </div>
-      </div>
+      <h3>校验检出与重试修复 <span class="cap">RQ1 的现场证据</span></h3>
       <div class="two-col">
         <div class="card">
-          <h3>独立记录项与双评委一致性</h3>
-          <ul id="rubric-indep"></ul>
+          <h3>静态与运行时通过情况</h3>
+          <ul>
+            <li>P+Route+Verify 最终静态通过 4/4（首次 1/4），P+Route 最终 4/4（首次 3/4）。</li>
+            <li>Verify 首发出现适用静态、关系或运行时校验失败的位置 3 个，最终成功且诊断消除 2 个，修复率 2/3（66.7%）。</li>
+            <li>协议时序子类静态检出后修复 2/2：NV09 首稿把状态写入 fromStates 造成完成态提前触发，NV10 首稿为中间态提前触发，均在渲染前被拦截并在第二次生成纠正。</li>
+            <li>F 臂没有原语数值或协议状态标签，通用语义运行时项记未测，需专项源码与 DOM 核查。</li>
+          </ul>
         </div>
         <div class="card">
-          <h3>双评委原生 MP4 直传一致性指标</h3>
-          <div class="table-wrap">
-            <table style="min-width:480px">
-              <thead><tr><th>指标</th><th class="num">v3.1</th><th class="num">v3.2</th></tr></thead>
-              <tbody id="consistency-table"></tbody>
-            </table>
-          </div>
-          <p class="small" style="margin-top:8px">评委：kimi-k3.1-pro（关思考，temperature 0.6）与 doubao-seed-2-2-turbo-261215（thinking=disabled，temperature 0.1），整片无声原生 MP4 直传、随机匿名编号、双轮独立打分。</p>
+          <h3>仍暴露的问题</h3>
+          <ul>
+            <li>NV05 首次诊断文本返回组数与单位数约束，实际问题为 variant 枚举不被组件支持；诊断精确性仍需提升。</li>
+            <li>NV06 的 P+Route 数量与过程正确，但遗漏「不代表户内所有成员出行」限定。</li>
+            <li>NV10 的 P+Route 在 f32–299 顶部限定卡遮住三步消息副标题，最终交叉核验把遮挡由 pass 修正为 partial，该片全项通过改为 0。</li>
+            <li>本批四题均为高适配直接绑定题，关系缺口补全效果仍需核心缺口题的对照证据。</li>
+          </ul>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- 03 小样本预评与视频同屏对照 -->
-  <section id="sec-preview" class="anchor-target">
-    <div class="sec-head"><span class="sec-no">03</span><h2>小样本预评与视频同屏对照</h2></div>
-    <p class="sec-lead">本阶段定位为「24 题主实验前的 3 题双变体诊断性预评」：以 3 题 × 2 提示变体 × 2 模式的小样本验证评测链路并定位工程瓶颈，不外推普遍结论。</p>
 
     <div class="block">
-      <h3>基准冻结红绿灯 <span class="cap">exp-v3.1-frozen · 1380 帧通过版本</span></h3>
-      <div class="frozen-cmp">
-        <div class="vcol">
-          <div class="vlabel">skill 单文件成片 · frozen_v3_1_skill_r2</div>
-          <video id="frozen-video" controls preload="metadata" playsinline></video>
-        </div>
-        <div class="mcol" id="frozen-metrics"></div>
-      </div>
-    </div>
-
-    <div class="block">
-      <h3>预评批次同屏对照 <span class="cap">左 skill · 右 skill_rag</span></h3>
-      <div class="quota-note" id="quota-note" style="display:none"></div>
-      <div class="tabs">
-        <button data-batch="v31" class="active">v3.1 开放题干</button>
-        <button data-batch="v32">v3.2 提纲要点式</button>
-      </div>
-      <div id="batch-v31" class="batch-panel active"></div>
-      <div id="batch-v32" class="batch-panel"></div>
-    </div>
-  </section>
-
-  <!-- 04 预评实证发现与下阶段收口 -->
-  <section id="sec-findings" class="anchor-target">
-    <div class="sec-head"><span class="sec-no">04</span><h2>预评实证发现与下阶段收口</h2></div>
-    <p class="sec-lead">效率实证与得分对照由原始记录聚合推导；根因诊断按「问题现象 → 日志根因 → 工程解法」三列对照呈现。</p>
-
-    <div class="block">
-      <h3>RAG 单幕效率实证 <span class="cap">v3.1 + v3.2 全部 6 支 skill_rag 成片逐幕聚合</span></h3>
-      <div class="table-wrap" style="max-width:760px">
-        <table id="eff-table">
-          <thead><tr><th style="width:34%">幕类型</th><th class="num" style="width:16%">幕数</th><th class="num" style="width:26%">输出 Token 范围</th><th class="num" style="width:24%">思考 Token 合计</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p class="small" style="margin-top:8px">口径：summary.json stages.scenes 中 bound_primitive 非空的幕为原语幕（enable_thinking=False，思考恒为 0），其余为自由幕（thinking_budget=4096）。原语幕单幕输出约为自由幕的 1/4 至 1/12。</p>
-    </div>
-
-    <div class="block">
-      <h3>盲审结果逐题得分对照 <span class="cap">综合分（r1 → r2），1–5 分</span></h3>
-      <div class="table-wrap" style="margin-bottom:14px">
-        <table id="scores-v31">
-          <thead><tr><th style="width:16%">题目</th><th class="num">skill · kimi</th><th class="num">skill · doubao</th><th class="num">skill_rag · kimi</th><th class="num">skill_rag · doubao</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
+      <h3>四类几何 QA 与分项成本 <span class="cap">几何项每格为独立事件数 / 受影响帧数</span></h3>
       <div class="table-wrap">
-        <table id="scores-v32">
-          <thead><tr><th style="width:16%">题目</th><th class="num">skill · kimi</th><th class="num">skill · doubao</th><th class="num">skill_rag · kimi</th><th class="num">skill_rag · doubao</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p class="small" style="margin-top:8px">v3.2 的 P5 skill 两轮评委调用因账号额度中断而留空，该候选 QA 纯净帧率为 0.0；v3.2 skill 臂 n_obs=3，不构成完整 3 题配对，并排盲选 0/12 不产出胜率结论。已可确认：prompt_b 对 skill 臂事实保真提升显著（P1 / P4 D2 4–5、覆盖 4/4），skill_rag 绑定原语后事实保真劣化（P4 D2 1–2、覆盖 0/4），原语绑定而非提示词是保真损失主要来源。</p>
-    </div>
-
-    <div class="block">
-      <h3>根因诊断：问题现象 → 日志根因 → 工程解法</h3>
-      <div class="table-wrap diag">
         <table>
-          <thead><tr><th style="width:26%">问题现象</th><th style="width:44%">日志根因</th><th style="width:30%">工程解法</th></tr></thead>
-          <tbody id="diag-body"></tbody>
+          <colgroup><col style="width:20%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:15%"><col style="width:14%"><col style="width:15%"></colgroup>
+          <thead><tr><th>实验臂</th><th class="num">真实遮挡</th><th class="num">合理连接</th><th class="num">视口裁切</th><th class="num">生成 Token 下界</th><th class="num">含超时 API 秒</th><th class="num">单位正确成片 Token</th></tr></thead>
+          <tbody>
+            <tr><td><b>F</b> 自由绘制</td><td class="num">3 / 263</td><td class="num">0 / 0</td><td class="num">0 / 0</td><td class="num">41,033</td><td class="num">250.504</td><td class="num">未定义（0 条正确）</td></tr>
+            <tr><td><b>P-Base</b> 旧阈值路由</td><td class="num">0 / 0</td><td class="num">6 / 547</td><td class="num">0 / 0</td><td class="num">25,928</td><td class="num">535.985</td><td class="num">9,647.75</td></tr>
+            <tr><td><b>P+Route</b> 三态路由</td><td class="num">1 / 268</td><td class="num">6 / 548</td><td class="num">0 / 0</td><td class="num">32,724</td><td class="num">119.288</td><td class="num">19,160.00</td></tr>
+            <tr><td><b>P+Route+Verify</b></td><td class="num">0 / 0</td><td class="num">6 / 548</td><td class="num">0 / 0</td><td class="num">44,561</td><td class="num">116.942</td><td class="num">16,612.00</td></tr>
+          </tbody>
         </table>
+      </div>
+
+      <details class="qa-fold">
+        <summary>展开：待核验原始计数（逐帧累计，未去重）</summary>
+        <div class="table-wrap" style="max-width:620px">
+          <table>
+            <thead><tr><th>实验臂</th><th class="num">待核验条目数</th><th class="num">待核验帧数</th></tr></thead>
+            <tbody>
+              <tr><td>F</td><td class="num">60</td><td class="num">694</td></tr>
+              <tr><td>P-Base</td><td class="num">331</td><td class="num">317</td></tr>
+              <tr><td>P+Route</td><td class="num">330</td><td class="num">143</td></tr>
+              <tr><td>P+Route+Verify</td><td class="num">205</td><td class="num">306</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small" style="margin-top:8px">待核验条目为逐帧累计且尚未去重为独立事件，不能直接当作遮挡次数；QaProbe 在本批中未把事件分类为真实遮挡或视口裁切，仍待逐项复核。自动几何分类与执行者画面复核分别记录，二者不一致时以画面复核结论为准并保留原始计数。</p>
+      </details>
+
+      <p class="small" style="margin-top:8px">本批正式执行墙钟 1,356.540 秒，已知 Token 合计 167,780。几何项每格为「独立事件数 / 受影响样本帧数」，各臂成功片分母为 F 1,200 帧、P-Base 1,200 帧、P+Route 1,200 帧、P+Route+Verify 900 帧。</p>
+    </div>
+  </section>
+
+  <!-- 02 补绘排版与三题离线验收 -->
+  <section id="sec-overlay" class="anchor-target">
+    <div class="sec-head"><span class="sec-no">02</span><h2>补绘组件排版升级与三题离线验收</h2></div>
+    <p class="sec-lead">受控补绘组件 SupplementRelationOverlay 完成排版升级：互连卡片安全走廊、实际卡片端点、标签避障、短标签文字适配与端点到矩形距离计算同时修订。本轮复用既有场景源码执行本地编译、渲染、浏览器采样与离线断言，外部模型调用 0 次。</p>
+
+    <div class="block">
+      <h3>三题末帧 <span class="cap">DEV02 / DEV05 / DEV08 · 1920×1080 · 第 299 帧</span></h3>
+      <div class="fig-grid">
+        <figure class="fig">
+          <img src="assets/img/2026-12-26/DEV02_f299.png" alt="DEV02 社区修缮互助的入口与时间约束末帧：因果环主体与外部工具支持、时间负担两条受控补绘关系">
+          <figcaption>
+            <span class="ftag">因果环 · 边界题</span>
+            DEV02 社区修缮互助的入口与时间约束：内部强化环由原语直接绑定，环外两条缺失关系以受控补绘接入——工具支持先行接入构成外部正向入口，时间负担自外部负向抑制参与。补绘端点落在主原语节点框上，标签避开节点与卡片。
+          </figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="assets/img/2026-12-26/DEV05_f299.png" alt="DEV05 问卷有效样本构成与排除边界末帧：比例矩阵主体与受控补绘标签">
+          <figcaption>
+            <span class="ftag">比例矩阵 · 边界题</span>
+            DEV05 问卷有效样本构成与排除边界：样本网格、汇总连接与堆叠占比条由单一数据源派生，排除边界关系以受控补绘挂接到对应分组，末帧读数与条宽、计数一致。
+          </figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="assets/img/2026-12-26/DEV08_f299.png" alt="DEV08 预约确认后的第三方单向备案末帧：协议时序三条消息与独立备案区补绘">
+          <figcaption>
+            <span class="ftag">协议时序 · 边界题</span>
+            DEV08 预约确认后的第三方单向备案：读者与图书馆之间三次消息依次递送，图书馆在完成后单向通知独立备案区、不回传消息。补绘保持方向与物理端点，标签置于节点卡下方安全走廊。
+          </figcaption>
+        </figure>
       </div>
     </div>
 
     <div class="block">
-      <h3>下阶段方向</h3>
+      <h3>离线验收数据 <span class="cap">三题各采样 300 帧 · 全帧实测</span></h3>
+      <div class="table-wrap" style="margin-bottom:12px">
+        <table>
+          <colgroup><col style="width:12%"><col style="width:19%"><col style="width:19%"><col style="width:15%"><col style="width:12%"><col style="width:23%"></colgroup>
+          <thead><tr><th>题目</th><th class="num">标签与障碍最大相交</th><th class="num">组件上报穿障</th><th class="num">最大标签中点距离</th><th>停靠</th><th>补绘断言</th></tr></thead>
+          <tbody>
+            <tr><td><b>DEV02</b></td><td class="num">0 px²</td><td class="num">0 px</td><td class="num">80 px</td><td class="small">R4 left · R5 right</td><td class="small">pass；R4 pass（204 帧）· R5 pass（132 帧）</td></tr>
+            <tr><td><b>DEV05</b></td><td class="num">0 px²</td><td class="num">0 px</td><td class="num">96 px</td><td class="small">R4 right · R5 right</td><td class="small">pass；R4 pass（210 帧）· R5 pass（170 帧）</td></tr>
+            <tr><td><b>DEV08</b></td><td class="num">0 px²</td><td class="num">0 px</td><td class="num">96 px</td><td class="small">R4 right</td><td class="small">pass；R4 pass（64 帧）</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="two-col">
         <div class="card">
-          <h3>确定性排版 <span class="status st-run">底座已落地</span></h3>
-          <p class="small" style="margin-top:8px">三层排版底座（SceneStage 四套构图骨架、annotation_layout 盒内避让求解器、ConnectorOverlay 跨槽连线）已落地，下阶段接入两段式主管线，把开放构图收束到确定性槽位，降低 QaProbe 违规率与返修轮次。</p>
+          <h3>通过项</h3>
+          <ul>
+            <li>三题均采集 300 个不同帧并通过媒体终检，规格一致为 1920×1080 / 30 fps / 300 帧 / 10 秒。</li>
+            <li>标签与可观测节点框逐帧最大相交面积三题均为 0 px²，末帧文字裁切 0 条。</li>
+            <li>补绘断言（方向、标签、物理端点、末帧稳定窗口）三题全部通过；稳定窗口最低 30 帧，生成目标至少 45 帧。</li>
+            <li>三份组件副本 SHA256 一致（<code>93569049…e03e4dd</code>），三题场景源码散列与 r9 工作副本一致。</li>
+            <li>三组浏览器夹具通过，最小标签至锚点净距分别为 305.125 / 59.75 / 15.438 px。</li>
+          </ul>
         </div>
         <div class="card">
-          <h3>6 类人文社科知识原语扩展与题库扩充 <span class="status st-todo">待开展</span></h3>
-          <p class="small" style="margin-top:8px">按总计划「三类知识结构分层」扩展机制链、制度流程、主体关系等 6 类人文社科原语，提高历史 / 经济 / 社会类题目原语覆盖率；底座定型后扩充 18 至 24 题完整题库并启动主实验。</p>
-        </div>
-        <div class="card">
-          <h3>分层抽检评测 <span class="status st-todo">待开展</span></h3>
-          <p class="small" style="margin-top:8px">额度恢复后先补齐 v3.2 缺失的 6 次单视频盲评与 12 次并排盲选（已有 18 份自动复用）；之后按「程序化指标全量 + 盲评分层抽检 + 20% 人工一致性校验」组织主实验评测。</p>
+          <h3>未达成项与保留差异</h3>
+          <ul>
+            <li><b>严格主体框零穿障未通过</b>：DEV02 两条完整线段在主原语矩形内分别为 442.16 px 与 353.14 px，DEV08 为 49.54 px。其目标或起点节点位于主体矩形内部，组件内置指标会排除包含目标的主体框，故内部 0 不等于完整主体框穿入为 0。</li>
+            <li>该差异保留供人工裁定；DEV02 的 R5 布局回退标记为 true，需结合画面复核。</li>
+            <li>QaProbe 待核验条目为逐帧累计（DEV02 1,770 条 / DEV05 672 条 / DEV08 103 条），尚未去重为独立事件，也未分类为真实遮挡或视口裁切。</li>
+          </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 03 工程闸门与就绪核验 -->
+  <section id="sec-gates" class="anchor-target">
+    <div class="sec-head"><span class="sec-no">03</span><h2>工程闸门与就绪核验</h2></div>
+    <p class="sec-lead">本轮所有闸门均为本地离线执行，外部模型调用计数为 0；完整离线闸门与一级闸门均已通过，主实验入口条件只剩书面口径固定与三题真实模型探针。</p>
+    <div class="table-wrap">
+      <table>
+        <colgroup><col style="width:32%"><col style="width:68%"></colgroup>
+        <thead><tr><th>核验项</th><th>结果</th></tr></thead>
+        <tbody>
+          <tr><td><b>Python 编译 · 单元与机制测试</b></td><td>通过；受保护基线与历史诊断一并核验，几何单元测试与既有布局测试通过，调用链测试单独执行并留档。</td></tr>
+          <tr><td><b>两工程 TypeScript</b></td><td>通过；<code>rag_primitives</code>、<code>preview/primitives</code> 与 <code>remotion_state</code> 三处组件副本一致，类型检查无错误。</td></tr>
+          <tr><td><b>三组浏览器补绘夹具</b></td><td>DEV02、DEV05、DEV08 全部通过，最小标签至锚点净距 305.125 / 59.75 / 15.438 px。</td></tr>
+          <tr><td><b>历史现场影子回放</b></td><td>23 个历史现场回放，源场景散列一致 23/23；复用历史源文件与观测结果，不新增模型请求。</td></tr>
+          <tr><td><b>公共基础提示词散列</b></td><td>12 题逐题逐臂散列一致，<code>public_common_prompt_topics=12</code>、<code>all_arms_match=true</code>、受保护文件核验通过（基线提交 <code>d5cc33a</code>）。</td></tr>
+          <tr><td><b>正式题契约只读加载</b></td><td>NV01–NV12 契约只读加载通过；仅做离线模式、算术、类型映射与空 DOM 加载验证，不触发生成。</td></tr>
+          <tr><td><b>96 槽位平衡干跑</b></td><td>通过；每臂每顺位 6 次的平衡边界已在口径中声明，调度清单与种子归档。</td></tr>
+          <tr><td><b>四臂通用离线观测</b></td><td>统一观测器与语义探针已对齐四臂，占比与协议分别报告末态正确性、过程同步率、可比较帧数与未观测帧。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:8px">以上均为本地离线结果，不构成主实验结论；严格主体框零穿障一项仍未达成，已在上节单列。</p>
+  </section>
+
+  <!-- 04 下一步收口节点 -->
+  <section id="sec-next" class="anchor-target">
+    <div class="sec-head"><span class="sec-no">04</span><h2>下一步收口节点</h2></div>
+    <p class="sec-lead">按顺序执行，前一项未达标不进入下一项；主实验在全部节点通过并打标冻结后才启动。</p>
+    <div class="timeline">
+      <div class="tl-item"><span class="t">节点一</span><b>书面固定几何口径与双评委仲裁口径</b><span class="d line2">把主体框穿障的判定方式（是否排除包含目标的主体框）、待核验条目的去重与分类规则，以及两位 VLM 评委分歧时的仲裁方式写成可执行文本，作为后续自动判定的唯一依据。</span></div>
+      <div class="tl-item"><span class="t">节点二</span><b>执行当前快照三题真实模型探针</b><span class="d line2">在固定口径下用当前代码快照跑三题真实生成，核验补绘接口、静态断言与 300 帧运行时断言在真实模型输出上的端到端表现。</span></div>
+      <div class="tl-item"><span class="t">节点三</span><b>达标后打标冻结 exp-v3.9-dev-closed</b><span class="d line2">记录冻结提交、组件与提示词散列、契约与真值版本，冻结后不再改动生成、路由与校验代码。</span></div>
+      <div class="tl-item"><span class="t">节点四</span><b>复跑入口预检</b><span class="d line2">在冻结版本上重跑编译、测试、TypeScript、浏览器夹具、契约只读加载与 96 槽位平衡干跑，确认入口条件无回退。</span></div>
+      <div class="tl-item"><span class="t">节点五</span><b>正式启动 96 槽位主实验</b><span class="d line2">按归档调度清单执行 12 题 × 4 臂 × 2 轮，逐槽位落盘源码、三规格视频、300 帧 DOM、全帧 QA 与独立核查，随后进入匿名双模型盲审。</span></div>
     </div>
   </section>
 
 </div>
 
 <footer>
-  <span>数据来源：实验仓库原始记录（summary.json / manifest / CSV / judges JSON / 六维评分表.docx / 计划.docx），由 scripts/sync_qwen_data.py 解析生成 assets/qwen-stage-data.js</span>
-  <span>阶段二 · 研究总计划与当前进展</span>
+  <span>数据来源：本地实验仓库记录（probe_16_report.md、layout_report.md、stage_b/probe_16 汇总 JSON、离线闸门日志、route_truth_nv12.json 与 NV/DEV 契约）；页面为静态构建，末帧图片取自本地渲染导出。</span>
+  <span>2026-12-26 · 研究总计划与当前进展</span>
 </footer>
 
 </div>
 
-<script src="assets/qwen-stage-data.js"></script>
 <script>
-const D = window.QWEN_STAGE_DATA;
-const fmt = n => (n == null ? "—" : Number(n).toLocaleString("en-US"));
-const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const raw = s => String(s == null ? "" : s); // 构建端已转换为标准 HTML 的字段直接插入
-document.getElementById("data-built-at").textContent = D.generated_at;
-document.querySelectorAll('[data-retriever="floor"]').forEach(e => e.textContent = D.retriever.approve_fit_floor);
-
 /* ---------- 双视图切换与下钻 ---------- */
 function switchView(v) {
   document.getElementById("tab-plan").classList.toggle("active", v === "plan");
@@ -615,195 +579,6 @@ function gotoProgress(id) {
   switchView("progress");
   requestAnimationFrame(() => scrollToSec(id));
 }
-
-/* ---------- 总计划视图 ---------- */
-(() => {
-  const lis = sec => sec.items.filter(i => i.type === "p").map(i => `<li>${raw(i.text)}</li>`).join("");
-  document.getElementById("plan-1").innerHTML = lis(D.plan[0]);
-  document.getElementById("plan-2").innerHTML = lis(D.plan[1]);
-
-  const rq = D.plan[2].items.find(i => i.type === "table");
-  document.querySelector("#rq-table tbody").innerHTML =
-    rq.rows.slice(1).map(r =>
-      `<tr><td><b>${raw(r[0])}</b></td><td class="small">${raw(r[1])}</td><td class="small">${raw(r[2])}</td>
-       <td><button class="go-link" onclick="gotoProgress('sec-findings')">查看实证发现</button></td></tr>`).join("");
-
-  const exp = D.plan[3].items.find(i => i.type === "table");
-  const pendingNotes = [
-    null, // 实验 1：进行中，直接给出入口
-    { cond: "内嵌于主实验数据，按 M0 → M1 → M2 → M3 → M4 逐层配对拆解，零新增渲染成本。",
-      plan: "主实验题库扩充至 18–24 题后随批跑产出；M0（裸模型直出）与 M2（两段式无原语）消融臂待补跑。", label: "实验 2 消融" },
-    { cond: "收集 M3 首轮产出的全部真实错幕（约 30–60 幕）作为统一受控起点。",
-      plan: "主实验首轮生成完成后启动三种修复策略的受控对照：整幕重生成 vs 无闸门定向修复 vs 带闸门定向修复。", label: "实验 3 错幕修复" },
-    { cond: "3 类知识结构各抽 2 题（6 题 × 2 变体）样本与 2 个异构家族模型（如 DeepSeek、GLM 或豆包）的 API 配置。",
-      plan: "底座定型后开展，对比核心基线 M1 与完整方案 M4 的收益方向一致性。", label: "实验 4 跨模型探索" }
-  ];
-  const progressCell = [
-    `<span class="status st-run">3 题双变体预评已完成（M1 / M4 链路）</span><br><span class="small">18–24 题全量待开展</span>
-     <div style="margin-top:8px"><button class="go-link" onclick="gotoProgress('sec-preview')">查看当前进展</button></div>`,
-    `<span class="status st-todo">待开展</span><div style="margin-top:8px"><button class="go-link" data-exp="1" onclick="toggleExpand(1)">前置条件与排期 ▾</button></div>`,
-    `<span class="status st-todo">待开展</span><div style="margin-top:8px"><button class="go-link" onclick="toggleExpand(2)">前置条件与排期 ▾</button></div>`,
-    `<span class="status st-todo">待开展</span><div style="margin-top:8px"><button class="go-link" onclick="toggleExpand(3)">前置条件与排期 ▾</button></div>`
-  ];
-  const tbody = document.querySelector("#exp-table tbody");
-  tbody.innerHTML = exp.rows.slice(1).map((r, i) =>
-    `<tr><td><b>${raw(r[0])}</b></td><td class="small">${raw(r[1])}</td><td class="small">${raw(r[2])}</td><td class="small">${raw(r[3])}</td><td>${progressCell[i] || ""}</td></tr>
-     ${pendingNotes[i] ? `<tr class="expand" id="exp-expand-${i}" style="display:none"><td colspan="5"><b>${pendingNotes[i].label} · 前置条件</b>：${pendingNotes[i].cond}<br><b>后续排期</b>：${pendingNotes[i].plan}</td></tr>` : ""}`).join("");
-  window.toggleExpand = i => {
-    const tr = document.getElementById("exp-expand-" + i);
-    if (tr) tr.style.display = tr.style.display === "none" ? "" : "none";
-  };
-
-  document.getElementById("plan-stats").innerHTML =
-    D.plan[3].items.filter(i => i.type === "p" && i.text !== "统计分析口径" && i.text !== "四组实验具体设计")
-      .map(i => `<li>${raw(i.text)}</li>`).join("");
-})();
-
-/* ---------- 当前进展：量表 / 一致性 / chips ---------- */
-(() => {
-  const items = [
-    ["out_foreground", "前景越界"], ["out_bleed", "出血越界"], ["overlaps_text", "文字碰撞"],
-    ["overlaps_shape", "图形碰撞"], ["text_truncation", "文字截断"], ["subtitle_invasion", "字幕带侵入"]
-  ];
-  document.getElementById("dom-chips").innerHTML =
-    items.map(([c, n]) => `<span class="chip"><code>${c}</code>${n}</span>`).join("");
-
-  document.querySelector("#rubric-table tbody").innerHTML = D.rubric.dims.map(d => `
-    <tr><td><b>${esc(d.dim)}</b></td><td class="small">${esc(d.level)}</td>
-    <td class="small rubric-s1">${esc(d.s1)}</td>
-    <td class="small rubric-s3">${esc(d.s3)}</td>
-    <td class="small rubric-s5">${esc(d.s5)}</td></tr>`).join("");
-  document.getElementById("rubric-mid").innerHTML =
-    D.rubric.middle_scores.map(m => `<li><b>${esc(m.score)}</b>：${esc(m.meaning)}</li>`).join("");
-  document.getElementById("rubric-rules").innerHTML =
-    D.rubric.rules.map(m => `<li class="small">${esc(m)}</li>`).join("");
-  document.getElementById("rubric-sev").innerHTML =
-    D.rubric.severity.map(m => `<li><b>${esc(m.degree)}</b>：${esc(m.meaning)}</li>`).join("");
-  document.getElementById("rubric-indep").innerHTML =
-    D.rubric.independent_records.map(m => `<li><b>${esc(m.item)}</b>：${esc(m.req)}</li>`).join("");
-
-  const a = D.pilots.v31.judge_metrics, b = D.pilots.v32.judge_metrics;
-  const row = (label, va, vb) => `<tr><td>${label}</td><td class="num">${va}</td><td class="num">${vb}</td></tr>`;
-  document.getElementById("consistency-table").innerHTML =
-    row("kimi 重测维度差均值 / 完全一致率", a.intra_model.kimi.dim_abs_diff_mean + " / " + a.intra_model.kimi.dim_exact_match_rate,
-         b.intra_model.kimi.dim_abs_diff_mean + " / " + b.intra_model.kimi.dim_exact_match_rate) +
-    row("doubao 重测维度差均值 / 完全一致率", a.intra_model.doubao.dim_abs_diff_mean + " / " + a.intra_model.doubao.dim_exact_match_rate,
-         b.intra_model.doubao.dim_abs_diff_mean + " / " + b.intra_model.doubao.dim_exact_match_rate) +
-    row("round_1 互评维度差 / 综合 Pearson", a.inter_judge.round_1.dim_abs_diff_mean + " / " + a.inter_judge.round_1.composite_pearson,
-         b.inter_judge.round_1.dim_abs_diff_mean + " / " + b.inter_judge.round_1.composite_pearson) +
-    row("round_2 互评维度差 / 综合 Pearson", a.inter_judge.round_2.dim_abs_diff_mean + " / " + a.inter_judge.round_2.composite_pearson,
-         b.inter_judge.round_2.dim_abs_diff_mean + " / " + b.inter_judge.round_2.composite_pearson);
-})();
-
-/* ---------- 当前进展：视频对照 ---------- */
-(() => {
-  const f = D.frozen.find(x => x.tag === "frozen_v3_1_skill_r2") || D.frozen[D.frozen.length - 1];
-  document.getElementById("frozen-video").src = f.video;
-  const el = f.elapsed || {};
-  document.getElementById("frozen-metrics").innerHTML = `
-    <div class="mrow"><span class="k">题目</span><span class="v">${esc(f.topic)}</span></div>
-    <div class="mrow"><span class="k">臂 / 模型</span><span class="v">${esc(f.arm)} · ${esc(f.model)}</span></div>
-    <div class="mrow"><span class="k">帧数（渲染 = 声明 = 全检）</span><span class="v">${f.frames} / ${f.frames}</span></div>
-    <div class="mrow"><span class="k">Token（pass1，含思考 4,096）</span><span class="v">${fmt(f.tokens && f.tokens.total_tokens)}（prompt ${fmt(f.tokens && f.tokens.prompt_tokens)} + completion ${fmt(f.tokens && f.tokens.completion_tokens)}）</span></div>
-    <div class="mrow"><span class="k">LLM 耗时 / 渲染耗时</span><span class="v">${el.llm != null ? Number(el.llm).toFixed(1) + " s" : "—"} / ${el.render != null ? Number(el.render).toFixed(1) + " s" : "—"}</span></div>
-    <div class="mrow"><span class="k">编译</span><span class="v">一次通过</span></div>
-    <div class="mrow"><span class="k">终态</span><span class="v"><span class="badge b-ok">pass</span></span></div>
-    <p class="small" style="margin-top:10px">基准冻结阶段仅跑 skill 单文件臂，用于固化切换 qwen4-35b-a3b 后的基准行为；另一支 600 帧版本（frozen_v3_1_skill_r1）留档不展示。</p>`;
-
-  const metrics = r => {
-    if (!r) return `<div class="small">无有效成片记录</div>`;
-    const judgeBadges = ["kimi", "doubao"].map(j => {
-      const rd = (r.judges && r.judges[j]) || [];
-      if (!rd.length) return `<span class="badge b-warn">${j} 额度中断</span>`;
-      return `<span class="badge b-plain">${j} ${rd.map(x => x.composite).filter(x => x != null).join("→") || "—"}</span>`;
-    }).join(" ");
-    const prim = r.mode === "skill_rag"
-      ? (r.primitive_hit
-          ? `<span class="badge b-ok">命中 ${esc((r.primitives_used || []).join(" / ") || "是")}</span>`
-          : `<span class="badge b-plain">未命中</span>`) + `<br>`
-      : "";
-    return `
-      <div class="mrow"><span class="k">QA 纯净帧比</span><span class="v">${r.qa_clean}</span></div>
-      <div class="mrow"><span class="k">锚点覆盖 / SVG 密度</span><span class="v">${r.anchor_coverage} / ${r.svg_density}</span></div>
-      <div class="mrow"><span class="k">三阶段 Token（pass1 + 编译返修 + QA）</span><span class="v">${fmt(r.tokens3.total_tokens)}（${fmt(r.tokens3.pass1)} / ${fmt(r.tokens3.repair)} / ${fmt(r.tokens3.qa)}）</span></div>
-      <div class="mrow"><span class="k">活跃耗时 / 墙钟</span><span class="v">${r.runtime.active_s ? Number(r.runtime.active_s).toFixed(1) + " s" : "—"} / ${fmt(r.wall_time_s)} s</span></div>
-      <div class="mrow"><span class="k">帧数 / 终态</span><span class="v">${r.runtime.frames ?? "—"} / ${esc(r.final_status)}</span></div>
-      <div class="mrow"><span class="k">双评委综合分（r1 → r2）</span><span class="v">${prim}${judgeBadges}</span></div>`;
-  };
-  const quotes = r => {
-    const qs = [];
-    for (const j of ["kimi", "doubao"]) {
-      for (const rd of (r && r.judges && r.judges[j]) || []) {
-        for (const q of rd.quotes || []) {
-          qs.push(`<div class="quote"><div class="qhead">${j} · r${rd.round} · <b>${esc(q.dim)} = ${q.score}</b> · ${esc(q.time_span)}</div>
-            <span class="ev">${esc(q.evidence)}</span><span class="de">扣分：${esc(q.deduction)}</span></div>`);
-        }
-      }
-    }
-    return qs.length ? qs.join("") : `<div class="small">本轮无评委证据（账号额度中断）。</div>`;
-  };
-  const cmpCard = (tid, entry, batchKey) => {
-    const skill = entry.skill, rag = entry.skill_rag;
-    return `<div class="cmp-card">
-      <div class="cmp-head"><h3>${esc(tid.replace(/_/g, " · "))}</h3><span class="sub2">${esc(D.topic_titles[tid])} · ${batchKey === "v31" ? "简洁命题式（v3.1）" : "提纲要点式（v3.2）"}</span></div>
-      <div class="cmp-videos">
-        <div class="vcol"><div class="vlabel">左 · skill（单文件工程规范）</div>
-          <video controls preload="metadata" playsinline src="${skill.video}"></video>
-          <div style="margin-top:8px">${metrics(skill)}</div></div>
-        <div class="vcol"><div class="vlabel" style="color:var(--ok)">右 · skill_rag（原语路由 + QA 闭环）</div>
-          <video controls preload="metadata" playsinline src="${rag.video}"></video>
-          <div style="margin-top:8px">${metrics(rag)}</div></div>
-      </div>
-      <div class="cmp-evidence"><h4>盲评扣分证据原文（各评委最低分维度）</h4>
-        <div class="two-col"><div>${quotes(skill)}</div><div>${quotes(rag)}</div></div>
-      </div>
-    </div>`;
-  };
-  for (const key of ["v31", "v32"]) {
-    const topics = D.pilots[key].topics;
-    document.getElementById("batch-" + key).innerHTML =
-      Object.keys(D.topic_titles).map(tid => topics[tid] ? cmpCard(tid, topics[tid], key) : "").join("");
-  }
-  const qn = document.getElementById("quota-note");
-  qn.style.display = "block";
-  qn.textContent = "v3.2 账号额度状态：盲评 24 次完成 18 次，kimi-k3.1-pro（insufficient balance）与 doubao-seed-2-2-turbo-261215（SetLimitExceeded）先后 429 封禁；P5 skill 两轮全缺（评委单元格留空），并排盲选 0/12。额度恢复后可续跑，已有 18 份结果自动复用不重复计费。";
-  document.querySelectorAll(".tabs button").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".batch-panel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("batch-" + btn.dataset.batch).classList.add("active");
-    });
-  });
-})();
-
-/* ---------- 当前进展：效率 / 得分 / 诊断 ---------- */
-(() => {
-  const agg = D.efficiency_aggregate;
-  const row = (name, e) => `<tr><td><b>${name}</b></td><td class="num">${e.n}</td><td class="num">${fmt(e.min)} – ${fmt(e.max)}</td><td class="num">${fmt(e.think_sum)}</td></tr>`;
-  document.querySelector("#eff-table tbody").innerHTML =
-    row("原语幕（绑原语、关思考）", agg.primitive) + row("自由幕（自绘、thinking 4096）", agg.free);
-
-  const scoreCell = (entry, judge) => {
-    if (!entry) return `<td>—</td>`;
-    const rd = (entry.judges && entry.judges[judge]) || [];
-    if (!rd.length) return `<td><span class="badge b-warn">—（账号额度中断）</span></td>`;
-    const cs = rd.map(x => x.composite).filter(x => x != null);
-    return `<td class="num">${cs.length ? cs.join(" → ") : "—"}</td>`;
-  };
-  for (const key of ["v31", "v32"]) {
-    const t = D.pilots[key].topics;
-    document.querySelector(`#scores-${key} tbody`).innerHTML =
-      Object.keys(D.topic_titles).map(tid => {
-        const e = t[tid] || {};
-        return `<tr><td><b>${esc(D.topic_titles[tid])}</b></td>
-          ${scoreCell(e.skill, "kimi")}${scoreCell(e.skill, "doubao")}
-          ${scoreCell(e.skill_rag, "kimi")}${scoreCell(e.skill_rag, "doubao")}</tr>`;
-      }).join("");
-  }
-  document.getElementById("diag-body").innerHTML =
-    D.diagnosis.map(d => `<tr><td>${raw(d.problem)}</td><td class="small">${raw(d.cause)}</td><td class="small">${raw(d.fix)}</td></tr>`).join("");
-})();
 </script>
 </body>
 </html>

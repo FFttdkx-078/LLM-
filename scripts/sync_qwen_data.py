@@ -344,7 +344,8 @@ def write_pages_manifest() -> Path:
     """全站页面版本清单：按核实后的实际更新时间（Git 提交记录）由新到旧倒序。
     新增页面条目时在此登记日期即可，清单与导航下拉自动按日期倒序更新。"""
     pages = [
-        {"date": "2026-12-21", "title": "研究总计划与当前进展", "url": "index.html"},
+        {"date": "2026-12-26", "title": "研究总计划与当前进展", "url": "index.html"},
+        {"date": "2026-12-21", "title": "研究总计划与阶段进展（归档）", "url": "plan-2026-12-21.html"},
         {"date": "2026-12-10", "title": "近期进展与实验全览", "url": "progress.html?page=progress"},
         {"date": "2026-12-10", "title": "阶段三 · 代表成片", "url": "progress.html?page=stage3"},
         {"date": "2026-12-02", "title": "阶段二 · T2–T4 多题对比", "url": "progress.html?page=stage2"},
